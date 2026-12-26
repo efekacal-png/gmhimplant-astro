@@ -1,0 +1,112 @@
+---
+import { macroFeatures } from '../data/site';
+---
+
+<section class="macro-section cp-top-bottom" id="macro-geometry">
+  <div class="container">
+    <p class="eyebrow" data-anim="fadeIn">ENGINEERED MACRO GEOMETRY</p>
+    <h2 class="section-title macro-title" data-anim="slideInUp" data-delay="50">Advanced implant design features</h2>
+
+    <div class="macro-grid">
+      {macroFeatures.map((item, idx) => (
+        <article class="macro-card" data-anim="slideInUp" data-delay={String((idx % 3) * 50)}>
+          <div class="macro-img-wrap" data-anim="zoomIn" data-delay="50">
+            <img src={item.image} alt={item.title} decoding="async" />
+          </div>
+          <div class="macro-body">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .macro-section {
+    background-color: var(--color-surface-warm);
+    padding: 185px 0 130px;
+  }
+
+  .macro-title {
+    margin-bottom: 48px;
+  }
+
+  .macro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .macro-card {
+    background: var(--color-white);
+    border-radius: var(--radius-card);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+  }
+
+  .macro-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(17, 24, 39, 0.06);
+  }
+
+  .macro-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 24px;
+    background: var(--color-surface-warm);
+  }
+
+  .macro-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .macro-body h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-black);
+    margin-bottom: 8px;
+  }
+
+  .macro-body p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .macro-section {
+      padding: 80px 0;
+    }
+
+    .macro-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .macro-section {
+      padding: 64px 0;
+    }
+
+    .macro-title {
+      margin-bottom: 32px;
+    }
+
+    .macro-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .macro-card {
+      padding: 22px;
+    }
+  }
+</style>

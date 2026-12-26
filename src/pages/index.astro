@@ -1,0 +1,913 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MacroGeometrySection from '../components/MacroGeometrySection.astro';
+import { productSystems, whyGmhItems, faqItems, insightArticles } from '../data/site';
+---
+
+<Layout
+  title="GMH Implant – Engineered for Stability. Designed for Performance."
+  description="GMH Implant is a German dental implant company delivering precision-engineered implant fixtures, healing components, prosthetic solutions, and digital CAD/CAM workflows."
+  headerVariant="hero"
+  activePath="/"
+>
+  <!-- 1. HERO SECTION (clean video background + exact bottom curved notch) -->
+  <section class="hero-section cp-bottom-only">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="/images/cnc.webp" alt="" class="hero-poster" />
+      <div class="hero-video-wrap" id="hero-video-wrap">
+        <iframe
+          id="hero-yt-frame"
+          src="https://www.youtube.com/embed/mPu8WKwB1p0?autoplay=1&mute=1&loop=1&playlist=mPu8WKwB1p0&start=10&controls=0&showinfo=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
+          title="GMH Implant Precision CNC Manufacturing"
+          allow="autoplay; encrypted-media"
+          loading="eager"
+          tabindex="-1"
+        ></iframe>
+      </div>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <p class="hero-check" data-anim="slideInDown">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Perfectly aligned operations.</span>
+      </p>
+
+      <h1 class="hero-title" data-anim="slideInUp" data-delay="50">
+        <span>Precision-driven automation.</span>
+        <span>Connecting every moving part.</span>
+      </h1>
+
+      <p class="hero-subtitle" data-anim="fadeIn" data-delay="100">
+        End-to-end scalability across Sales, Support, and Operations.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. PREMIUM IMPLANT SYSTEMS (AUTOPLAY CAROUSEL + HOVER GRADIENT + BOT-RIGHT NOTCH) -->
+  <section class="systems-section" id="products">
+    <div class="container-wide">
+      <div class="container systems-header">
+        <div class="systems-heading-col">
+          <p class="eyebrow" data-anim="fadeIn">PREMIUM IMPLANT SYSTEMS</p>
+          <h2 class="section-title" data-anim="slideInUp" data-delay="50">
+            Engineered for high-quality,<br />predictable clinical outcomes
+          </h2>
+          <p class="systems-intro" data-anim="fadeIn" data-delay="100">
+            From robust implant fixtures to seamless digital and prosthetic components, we provide clinicians with maximum flexibility and reliable primary stability.
+          </p>
+        </div>
+
+        <div class="carousel-controls" aria-label="Product carousel controls">
+          <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous product">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next product">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-track" id="product-carousel">
+        {[...productSystems, ...productSystems].map((item) => (
+          <a href={item.href} class="product-card-shell">
+            <div class="product-card-surface">
+              <div class="product-card-img">
+                <img src={item.image} alt={item.title} decoding="async" />
+              </div>
+              <div class="product-card-content">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+              <div class="cp-bot-right-tab">
+                <span class="btn btn-primary product-btn">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WHY GMH IMPLANT? (EXACT #FAF9F7 -> #FFF GRADIENT + 100% BLUE CARD WITH BOT-RIGHT NOTCH) -->
+  <section class="why-section" id="why-gmh">
+    <div class="container why-grid">
+      <div class="why-left">
+        <p class="eyebrow" data-anim="fadeIn">WHY GMH IMPLANT?</p>
+        <h2 class="section-title why-title" data-anim="slideInUp" data-delay="50">Built for Modern<br />Implant Dentistry</h2>
+        <p class="why-desc" data-anim="fadeIn" data-delay="100">
+          GMH Implant is a German dental implant company focused on delivering reliable, high-quality implant solutions. Our mission is to combine advanced manufacturing technologies, proven implant concepts, and international quality standards to provide clinicians with predictable and long-term treatment outcomes.
+        </p>
+
+        <div class="notch-card-shell" data-anim="fadeIn" data-delay="100">
+          <div class="gradient-card">
+            <div class="gradient-card-top">
+              <p class="metric-value" data-counter="100" data-suffix=" %">100 %</p>
+              <p class="gradient-card-text">
+                Precision &amp; Quality. GMH Implant aims to serve dental professionals worldwide with excellence.
+              </p>
+            </div>
+            <div class="cp-bot-right-tab">
+              <a href="/products/implant-fixtures/" class="btn btn-primary">
+                <span>Learn more</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-right">
+        <ul class="why-list">
+          {whyGmhItems.map((item, idx) => (
+            <li class="why-list-item" data-anim="slideInUp" data-delay={String(idx * 50)}>
+              <h3>
+                {item.title} — <span>{item.text}</span>
+              </h3>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ENGINEERED MACRO GEOMETRY (with exact cp-top-bottom mask) -->
+  <MacroGeometrySection />
+
+  <!-- 5. FAQ SECTION (with exact #2662AB -> #FFF card + cp-bot-right notch) -->
+  <section class="faq-section" id="faq">
+    <div class="container faq-grid">
+      <div class="faq-left">
+        <p class="eyebrow" data-anim="fadeIn">FAQ</p>
+        <h2 class="section-title faq-title" data-anim="slideInUp" data-delay="50">Common Clinical &amp; Technical Inquiries</h2>
+
+        <div class="notch-card-shell" data-anim="fadeIn" data-delay="100">
+          <div class="gradient-card faq-grad-card">
+            <div class="gradient-card-top">
+              <div class="faq-card-header">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="faq-card-icon">
+                  <path d="M9.5 18H14.5M10 21H14M12 3C8.686 3 6 5.686 6 9C6 11.22 7.206 13.157 9 14.197V15.5C9 16.052 9.448 16.5 10 16.5H14C14.552 16.5 15 16.052 15 15.5V14.197C16.794 13.157 18 11.22 18 9C18 5.686 15.314 3 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <h3>Still have questions?</h3>
+              </div>
+              <p class="gradient-card-text">
+                We’re happy to help. Reach out to discuss your clinical needs, product specifications, and distribution inquiries.
+              </p>
+            </div>
+            <div class="cp-bot-right-tab">
+              <a href="/contact/" class="btn btn-primary">
+                <span>Contact us</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-right">
+        <div class="accordion-list">
+          {faqItems.map((item, idx) => (
+            <details class="accordion-item" open={idx === 0} data-anim="fadeIn" data-delay={String(idx * 50)}>
+              <summary class="accordion-summary">
+                <span>{item.question}</span>
+                <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="accordion-content">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CLINICAL & SCIENTIFIC RESOURCES (EXACT GRADIENT + TOP-LEFT BLOG BADGE MASK) -->
+  <section class="insights-section" id="insights">
+    <div class="container">
+      <div class="insights-header">
+        <div>
+          <p class="eyebrow" data-anim="fadeIn">CLINICAL &amp; SCIENTIFIC RESOURCES</p>
+          <h2 class="section-title" data-anim="slideInUp" data-delay="50">
+            Insights to empower your practice with<br />advanced implantology
+          </h2>
+        </div>
+        <a href="/articles-insights/" class="btn btn-secondary insights-all-btn" data-anim="fadeIn">All articles</a>
+      </div>
+
+      <div class="insights-grid">
+        {insightArticles.map((post, idx) => (
+          <a href={post.href} class="insight-card" data-anim="slideInUp" data-delay={String(idx * 50)}>
+            <div class="insight-media-shell">
+              <span class="insight-badge">{post.badge}</span>
+              <div class="insight-img-wrap cp-blog-card">
+                <img src={post.image} alt={post.title} decoding="async" />
+              </div>
+            </div>
+            <div class="insight-body">
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Cross-fade YouTube video in smoothly after playback begins (prevents black/logo flash)
+  const ytWrap = document.getElementById('hero-video-wrap');
+  const ytFrame = document.getElementById('hero-yt-frame');
+  if (ytWrap && ytFrame) {
+    const revealVideo = () => {
+      window.setTimeout(() => ytWrap.classList.add('is-ready'), 1400);
+    };
+    ytFrame.addEventListener('load', revealVideo, { once: true });
+    window.setTimeout(() => ytWrap.classList.add('is-ready'), 2600);
+  }
+
+  const track = document.getElementById('product-carousel');
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
+
+  if (track && prevBtn && nextBtn) {
+    const uniqueCount = 4;
+    let currentIndex = 0;
+
+    const getStep = () => {
+      const card = track.querySelector('.product-card-shell') as HTMLElement | null;
+      return card ? card.offsetWidth + 20 : 462;
+    };
+
+    const goNext = () => {
+      const step = getStep();
+      currentIndex += 1;
+      track.scrollTo({ left: currentIndex * step, behavior: 'smooth' });
+      if (currentIndex >= uniqueCount) {
+        window.setTimeout(() => {
+          currentIndex = 0;
+          track.scrollTo({ left: 0, behavior: 'auto' });
+        }, 550);
+      }
+    };
+
+    const goPrev = () => {
+      const step = getStep();
+      if (currentIndex <= 0) {
+        currentIndex = uniqueCount;
+        track.scrollTo({ left: currentIndex * step, behavior: 'auto' });
+      }
+      currentIndex -= 1;
+      track.scrollTo({ left: currentIndex * step, behavior: 'smooth' });
+    };
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+
+    // Rotate 1 product card every 3 seconds continuously
+    let timer = window.setInterval(goNext, 3000);
+    track.addEventListener('mouseenter', () => window.clearInterval(timer));
+    track.addEventListener('mouseleave', () => {
+      timer = window.setInterval(goNext, 3000);
+    });
+  }
+</script>
+
+<style>
+  /* 1. HERO */
+  .hero-section {
+    position: relative;
+    min-height: 820px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background-color: #0e1621;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .hero-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-video-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  .hero-video-wrap.is-ready {
+    opacity: 1;
+  }
+
+  .hero-video-wrap iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120vw;
+    height: 67.5vw;
+    min-width: 177.78vh;
+    min-height: 100vh;
+    transform: translate(-50%, -50%);
+    border: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 22, 36, 0.2) 0%,
+      rgba(12, 22, 36, 0.35) 55%,
+      rgba(12, 22, 36, 0.65) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 240px;
+    padding-bottom: 132px;
+  }
+
+  .hero-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 28px;
+  }
+
+  .hero-check svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-title {
+    font-size: var(--text-hero);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--color-hero-blue);
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-subtitle {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-white);
+    max-width: 640px;
+  }
+
+  /* 2. PREMIUM IMPLANT SYSTEMS */
+  .systems-section {
+    padding: 96px 0 64px;
+  }
+
+  .systems-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+    padding-inline: 0;
+  }
+
+  .systems-heading-col {
+    max-width: 720px;
+  }
+
+  .systems-intro {
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    max-width: 580px;
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .carousel-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-white);
+    color: var(--color-black);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s var(--ease-smooth);
+  }
+
+  .carousel-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .carousel-btn:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+    border-color: var(--color-black);
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-card-shell {
+    display: block;
+    position: relative;
+    flex: 0 0 442px;
+    min-height: 456px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .product-card-shell:hover .btn-primary {
+    background-color: var(--color-accent-1);
+    border-color: var(--color-accent-1);
+  }
+
+  .product-card-shell:hover .btn svg {
+    transform: translateX(3px);
+  }
+
+  .product-card-surface {
+    position: relative;
+    height: 100%;
+    min-height: 456px;
+    background: var(--color-surface-warm);
+    border-radius: var(--radius-card);
+    padding: 36px 28px 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  /* Exact Elementor hover gradient overlay: rgb(38,98,171) -> #fff */
+  .product-card-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient-blue-card);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-smooth);
+    z-index: 0;
+  }
+
+  .product-card-shell:hover .product-card-surface::before {
+    opacity: 1;
+  }
+
+  .product-card-img,
+  .product-card-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .product-card-img {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .product-card-img img {
+    max-height: 190px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.35s var(--ease-smooth);
+  }
+
+  .product-card-shell:hover .product-card-img img {
+    transform: scale(1.04);
+  }
+
+  .product-card-content {
+    text-align: center;
+  }
+
+  .product-card-content h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: var(--color-black);
+  }
+
+  .product-card-content p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    max-width: 340px;
+    margin-inline: auto;
+    transition: color 0.3s ease;
+  }
+
+  .product-card-shell:hover .product-card-content p {
+    color: var(--color-accent-3);
+  }
+
+  /* Bottom-right curved notch CTA positioning */
+  .notch-action {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+  }
+
+  /* 3. WHY GMH IMPLANT */
+  .why-section {
+    background: var(--gradient-why-section);
+    padding: 108px 0 80px;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 88px;
+    align-items: start;
+  }
+
+  .why-left,
+  .faq-left {
+    position: sticky;
+    top: 96px;
+  }
+
+  .why-title {
+    margin-bottom: 22px;
+  }
+
+  .why-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 36px;
+  }
+
+  .notch-card-shell {
+    position: relative;
+    max-width: 380px;
+  }
+
+  .gradient-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--gradient-blue-card);
+    border-radius: var(--radius-card);
+    padding: 40px 36px 96px;
+    min-height: 278px;
+  }
+
+  .faq-grad-card {
+    min-height: 320px;
+  }
+
+  .metric-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 12px;
+  }
+
+  .gradient-card-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-accent-3);
+    max-width: 300px;
+  }
+
+  .why-list {
+    list-style: none;
+    padding-top: 20px;
+  }
+
+  .why-list-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .why-list-item:first-child {
+    padding-top: 12px;
+  }
+
+  .why-list-item h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-black);
+  }
+
+  .why-list-item h3 span {
+    font-weight: 400;
+    color: var(--color-text-secondary);
+  }
+
+  /* 5. FAQ */
+  .faq-section {
+    padding: 108px 0;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .faq-title {
+    margin-bottom: 44px;
+  }
+
+  .faq-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .faq-card-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-white);
+    flex-shrink: 0;
+  }
+
+  .faq-card-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-black);
+  }
+
+  .accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .accordion-item {
+    background: var(--color-surface-warm);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: background-color 0.25s ease;
+  }
+
+  .accordion-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 26px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-black);
+    cursor: pointer;
+  }
+
+  .accordion-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion-chevron {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.35s var(--ease-smooth);
+  }
+
+  .accordion-item[open] .accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  .accordion-content {
+    padding: 0 26px 22px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  /* 6. INSIGHTS */
+  .insights-section {
+    background: var(--gradient-insights-section);
+    padding: 88px 0 108px;
+  }
+
+  .insights-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .insight-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .insight-media-shell {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .insight-img-wrap {
+    display: block;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    aspect-ratio: 4 / 3.4;
+    background: var(--color-surface-warm);
+  }
+
+  .insight-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s var(--ease-smooth);
+  }
+
+  .insight-card:hover .insight-img-wrap img {
+    transform: scale(1.05);
+  }
+
+  .insight-badge {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 3;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-black);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    padding: 6px 14px;
+    border-radius: 40px;
+  }
+
+  .insight-body h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: var(--color-black);
+  }
+
+  .insight-card:hover .insight-body h3 {
+    color: var(--color-accent-1);
+  }
+
+  .insight-body p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero-section {
+      min-height: 640px;
+    }
+
+    .hero-title {
+      font-size: 48px;
+    }
+
+    .why-grid,
+    .faq-grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    .why-left,
+    .faq-left {
+      position: static;
+    }
+
+    .insights-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-section {
+      min-height: 540px;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .hero-content {
+      padding-top: 160px;
+      padding-bottom: 56px;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+    }
+
+    .systems-section {
+      padding: 56px 0 32px;
+    }
+
+    .systems-header {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    .product-card-shell {
+      flex: 0 0 86vw;
+      min-height: 410px;
+    }
+
+    .product-card-surface {
+      min-height: 410px;
+    }
+
+    .notch-card-shell {
+      max-width: 100%;
+    }
+
+    .why-section,
+    .faq-section,
+    .insights-section {
+      padding: 56px 0;
+    }
+
+    .insights-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .insights-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

@@ -1,0 +1,547 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MacroGeometrySection from '../../components/MacroGeometrySection.astro';
+import { fixtureSpecs } from '../../data/site';
+---
+
+<Layout
+  title="Implant Fixtures – GMH Implant"
+  description="GMH Implant Fixtures designed to achieve predictable primary stability and long-term performance across various bone conditions."
+  headerVariant="inner"
+  activePath="/products/implant-fixtures/"
+>
+  <!-- 1. INNER PAGE BLUE-TO-WHITE HERO HEADER -->
+  <section class="product-hero">
+    <div class="container product-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb-home" aria-label="Home">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 2L2 7V14H6V10H10V14H14V7L8 2Z" />
+          </svg>
+        </a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/#products">Products</a>
+      </nav>
+
+      <h1 class="product-hero-title" data-anim="slideInUp">Implant Fixtures</h1>
+      <p class="product-hero-subtitle" data-anim="fadeIn" data-delay="50">
+        Designed to achieve predictable primary stability and long-term performance across various bone conditions.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. ENGINEERED MACRO GEOMETRY (IDENTICAL 6-CARD GRID) -->
+  <MacroGeometrySection />
+
+  <!-- 3. FIXTURE REGULAR Ø 3.5 & Ø 4.0 SPECIFICATION TABLES (Ø 4.0 with exact cp-top-bottom mask) -->
+  <div id="specs">
+    {fixtureSpecs.map((spec) => (
+      <section class={`spec-section spec-section--${spec.surface} ${spec.surface === 'warm' ? 'cp-top-bottom' : ''}`}>
+        <div class="container spec-grid">
+          <div class="spec-visual-wrap" data-anim="zoomIn">
+            <div class="spec-visual-card">
+              <div class="spec-visual-img">
+                <img src={spec.image} alt={spec.title} decoding="async" />
+              </div>
+              <div class="spec-visual-divider" aria-hidden="true"></div>
+              <p class="spec-visual-caption">{spec.title}</p>
+            </div>
+          </div>
+
+          <div class="spec-table-card" data-anim="slideInUp" data-delay="50">
+            <h2 class="spec-heading">{spec.title}</h2>
+            <div class="table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">LENGTH</th>
+                    <th scope="col">CODE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {spec.rows.map((row) => (
+                    <tr>
+                      <td>{row.length}</td>
+                      <td>{row.code}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <!-- 4. SLA SURFACE ENGINEERING SHOWCASE -->
+  <section class="sla-section" id="sla">
+    <div class="container sla-grid">
+      <div class="sla-media-card">
+        <img src="/images/sla_surface_1.webp" alt="SLA Implant Surface Treatment" decoding="async" />
+      </div>
+
+      <div class="sla-media-card">
+        <img src="/images/sla_sem_k.webp" alt="SLA Surface SEM Microstructure" decoding="async" />
+      </div>
+
+      <div class="sla-info-card">
+        <h3>Designed for Predictable Osseointegration</h3>
+        <ul class="sla-bullets">
+          <li>· Sandblasted &amp; Acid-Etched Surface</li>
+          <li>· Optimized Micro-Rough Topography</li>
+          <li>· Enhanced Bone-to-Implant Interaction</li>
+          <li>· Consistent Surface Treatment Process</li>
+          <li>· Designed for Long-Term Stability</li>
+        </ul>
+        <p class="sla-footer-note">
+          Precision Surface Engineering for Modern Implant Dentistry
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROFESSIONAL CONSULTATION & INQUIRY -->
+  <section class="inquiry-section" id="inquiry">
+    <div class="container inquiry-grid">
+      <div class="inquiry-dark-card">
+        <h2>Professional Consultation &amp; Inquiry</h2>
+        <p>
+          Schedule a consultation or submit an official inquiry to connect with our clinical and technical advisory team.
+        </p>
+        <div class="inquiry-divider"></div>
+        <div class="inquiry-meta">
+          <p><strong>Headquarters:</strong> Düsseldorf, Germany</p>
+          <p><strong>Email:</strong> info@gmhimplant.com</p>
+        </div>
+      </div>
+
+      <div class="inquiry-form-card">
+        <form
+          class="inquiry-form"
+          onsubmit="event.preventDefault(); this.querySelector('.form-status').hidden = false; this.reset();"
+        >
+          <div class="form-row-2">
+            <label class="field">
+              <span>Full Name *</span>
+              <input type="text" name="name" placeholder="Dr. Alex Weber" required />
+            </label>
+            <label class="field">
+              <span>Email Address *</span>
+              <input type="email" name="email" placeholder="doctor@clinic.com" required />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>Clinic / Distributor</span>
+              <input type="text" name="company" placeholder="Clinic or Company Name" />
+            </label>
+            <label class="field">
+              <span>Product Interest</span>
+              <select name="product">
+                <option value="Implant Fixtures">Implant Fixtures</option>
+                <option value="Healing Components">Healing Components</option>
+                <option value="Prosthetic Solutions">Prosthetic Solutions</option>
+                <option value="Digital Components">Digital Components</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Message *</span>
+            <textarea name="message" rows="4" placeholder="Tell us about your clinical or distribution inquiry..." required></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary inquiry-submit">
+            <span>Submit Inquiry</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <p class="form-status" hidden>
+            Thank you. Your inquiry has been received by our advisory team.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* 1. PRODUCT HERO */
+  .product-hero {
+    background: var(--gradient-inner-header);
+    padding: 158px 0 76px;
+  }
+
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-accent-3);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb-home svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-accent-1);
+  }
+
+  .product-hero-title {
+    font-size: 54px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--color-black);
+    margin-bottom: 18px;
+  }
+
+  .product-hero-subtitle {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-accent-3);
+    max-width: 700px;
+  }
+
+  /* 3. SPEC SECTIONS */
+  .spec-section {
+    padding: 88px 0;
+  }
+
+  .spec-section--white {
+    background: var(--color-white);
+  }
+
+  .spec-section--warm {
+    background: var(--color-surface-warm);
+    padding: 165px 0 135px;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .spec-visual-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* Exact #1b437b4d / #648da0f: 427x466, border 1px solid rgba(0,0,0,0.1), radius 20px, pad 30px 30px 25px */
+  .spec-visual-card {
+    width: 100%;
+    max-width: 427px;
+    min-height: 466px;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 30px 30px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+  }
+
+  .spec-visual-img {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .spec-visual-img img {
+    width: 332px;
+    height: 332px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .spec-visual-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--color-border-subtle);
+    margin: 22px 0 18px;
+  }
+
+  .spec-visual-caption {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-black);
+    text-align: center;
+  }
+
+  .spec-table-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 40px 36px;
+  }
+
+  .spec-heading {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-black);
+    margin-bottom: 28px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 13px 16px;
+    text-align: center;
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .spec-table thead th {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    background: var(--color-white);
+  }
+
+  .spec-table tbody tr:nth-child(odd) {
+    background: var(--color-surface-warm);
+  }
+
+  .spec-table tbody td {
+    font-weight: 500;
+    color: var(--color-accent-3);
+  }
+
+  /* 4. SLA SURFACE SECTION */
+  .sla-section {
+    padding: 108px 0;
+  }
+
+  .sla-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .sla-media-card,
+  .sla-info-card {
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-white);
+  }
+
+  .sla-media-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+  }
+
+  .sla-media-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sla-info-card {
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .sla-info-card h3 {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text-secondary);
+  }
+
+  .sla-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--color-text-light);
+  }
+
+  .sla-footer-note {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--color-text-secondary);
+  }
+
+  /* 5. INQUIRY SECTION */
+  .inquiry-section {
+    padding: 20px 0 96px;
+  }
+
+  .inquiry-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .inquiry-dark-card {
+    background: #7e848e;
+    color: var(--color-white);
+    border-radius: var(--radius-card);
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .inquiry-dark-card h2 {
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.12;
+    margin-bottom: 18px;
+  }
+
+  .inquiry-dark-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 420px;
+  }
+
+  .inquiry-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 48px 0 28px;
+  }
+
+  .inquiry-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .inquiry-form-card {
+    background: var(--color-surface-warm);
+    border-radius: var(--radius-card);
+    padding: 44px 40px;
+  }
+
+  .inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-accent-3);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: var(--radius-input);
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--color-black);
+    outline: none;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--color-accent-1);
+  }
+
+  .inquiry-submit {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+
+  .form-status {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-accent-1);
+  }
+
+  @media (max-width: 1024px) {
+    .spec-grid,
+    .sla-grid,
+    .inquiry-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-hero {
+      padding: 112px 0 48px;
+    }
+
+    .product-hero-title {
+      font-size: 36px;
+    }
+
+    .spec-section,
+    .sla-section {
+      padding: 56px 0;
+    }
+
+    .spec-table-card,
+    .inquiry-dark-card,
+    .inquiry-form-card {
+      padding: 28px 20px;
+    }
+
+    .spec-heading {
+      font-size: 26px;
+    }
+
+    .form-row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

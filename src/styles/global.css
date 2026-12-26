@@ -1,0 +1,221 @@
+/* GMH Implant — Exact Computed Design Tokens & Global Styles */
+/* Extracted via Playwright getComputedStyle from https://gmhimplant.com/ */
+
+:root {
+  /* Palette */
+  --color-accent-1: #163e6f;
+  --color-accent-2: #14b7eb;
+  --color-hero-blue: #2286ca;
+  --color-accent-3: #111827;
+  --color-surface-warm: #faf9f7;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-text-muted: #525252;
+  --color-text-secondary: #494947;
+  --color-text-light: #757574;
+  --color-border-subtle: rgba(0, 0, 0, 0.1);
+  --color-border-white: rgba(255, 255, 255, 0.2);
+  --color-hover-accent: #163e6f;
+
+  /* Gradients (Exact Computed RGB from gmhimplant.com) */
+  --gradient-footer: linear-gradient(180deg, rgb(255, 255, 255) 0%, rgb(50, 103, 167) 100%);
+  --gradient-inner-header: linear-gradient(180deg, rgb(50, 103, 167) 0%, rgb(126, 167, 216) 45%, rgb(255, 255, 255) 100%);
+  --gradient-blue-card: linear-gradient(180deg, rgb(38, 98, 171) 0%, rgb(255, 255, 255) 100%);
+  --gradient-why-section: linear-gradient(180deg, rgb(250, 249, 247) 0%, rgb(255, 255, 255) 100%);
+  --gradient-insights-section: linear-gradient(180deg, rgba(250, 249, 247, 0) 0%, rgb(250, 249, 247) 100%);
+
+  /* Typography */
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-secondary: 'IBM Plex Sans', sans-serif;
+
+  --text-hero: 68px;
+  --text-h1: 60px;
+  --text-eyebrow: 12px;
+  --text-section: 46px;
+  --text-h3: 34px;
+  --text-h4: 24px;
+  --text-h5: 20px;
+  --text-body: 16px;
+  --text-sm: 14px;
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --container-wide: 1600px;
+  --gutter-x: 30px;
+  --section-space-y: 108px;
+
+  /* Radii */
+  --radius-card: 20px;
+  --radius-input: 6px;
+  --radius-pill: 60px;
+  --radius-nav: 70px;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-black);
+  background-color: var(--color-white);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth), opacity 0.2s var(--ease-smooth);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Containers */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--gutter-x) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter-x);
+}
+
+.container-wide {
+  width: 100%;
+  max-width: calc(var(--container-wide) + var(--gutter-x) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter-x);
+}
+
+/* Typography Helpers */
+.eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-black);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: var(--text-section);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+}
+
+/* Buttons (Exact Computed Metrics) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  border-radius: var(--radius-pill);
+  padding: 17px 25px;
+  min-height: 54px;
+  white-space: nowrap;
+  transition: background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+}
+
+.btn-primary {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-black);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-1);
+  border-color: var(--color-accent-1);
+  color: var(--color-white);
+}
+
+.btn-header {
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 51px;
+  padding: 15px 25px;
+}
+
+.btn-secondary {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+}
+
+.btn-subscribe {
+  padding: 14px 25px;
+  min-height: 48px;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-smooth);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  :root {
+    --section-space-y: 72px;
+    --gutter-x: 24px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-space-y: 56px;
+    --gutter-x: 18px;
+  }
+
+  .section-title {
+    font-size: 30px;
+    line-height: 1.12;
+  }
+}

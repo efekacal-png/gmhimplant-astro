@@ -1,0 +1,845 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { prostheticProducts, faqItems } from '../../data/site';
+---
+
+<Layout
+  title="Prosthetic Solutions – GMH Implant"
+  description="A comprehensive range of GMH Implant prosthetic components for single-unit, bridge, and full-arch restorations."
+  headerVariant="inner"
+  activePath="/products/prosthetic-solutions/"
+>
+  <!-- 1. INNER PAGE BLUE-TO-WHITE HERO HEADER -->
+  <section class="product-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb-home" aria-label="Home">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 2L2 7V14H6V10H10V14H14V7L8 2Z" />
+          </svg>
+        </a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/#products">Products</a>
+      </nav>
+
+      <h1 class="product-hero-title" data-anim="slideInUp">Prosthetic Solutions</h1>
+      <p class="product-hero-subtitle" data-anim="fadeIn" data-delay="50">
+        A comprehensive range of prosthetic components for single-unit, bridge, and full-arch restorations.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. RESTORATIVE SOLUTIONS — 8-CARD INFINITE 3S CAROUSEL -->
+  <section class="restorative-section">
+    <div class="container-wide">
+      <div class="container restorative-header">
+        <div class="restorative-heading-col">
+          <p class="eyebrow" data-anim="fadeIn">RESTORATIVE SOLUTIONS</p>
+          <h2 class="section-title" data-anim="slideInUp" data-delay="50">
+            Designed for ultimate precision<br />and seamless integration
+          </h2>
+          <p class="restorative-intro" data-anim="fadeIn" data-delay="100">
+            Delivering a comprehensive range of prosthetic components designed to ensure superior aesthetic results, patient comfort, and reliable long-term performance.
+          </p>
+        </div>
+
+        <div class="carousel-controls" aria-label="Prosthetic products carousel controls">
+          <button type="button" class="carousel-btn" id="prosthetic-prev" aria-label="Previous component">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="carousel-btn" id="prosthetic-next" aria-label="Next component">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-track" id="prosthetic-carousel">
+        {[...prostheticProducts, ...prostheticProducts].map((item) => (
+          <a href={item.href} class="prosthetic-card-shell">
+            <div class="prosthetic-card-surface">
+              <div class="prosthetic-card-img">
+                <img src={item.image} alt={item.title} decoding="async" />
+              </div>
+              <div class="prosthetic-card-content">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+              <div class="cp-bot-right-tab">
+                <span class="btn btn-primary">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FAQ SECTION -->
+  <section class="faq-section" id="faq">
+    <div class="container faq-grid">
+      <div class="faq-left">
+        <p class="eyebrow" data-anim="fadeIn">FAQ</p>
+        <h2 class="section-title faq-title" data-anim="slideInUp" data-delay="50">
+          Common Clinical &amp; Technical Inquiries
+        </h2>
+
+        <div class="notch-card-shell" data-anim="fadeIn" data-delay="100">
+          <div class="gradient-card faq-grad-card">
+            <div class="gradient-card-top">
+              <div class="faq-card-header">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="faq-card-icon">
+                  <path d="M9.5 18H14.5M10 21H14M12 3C8.686 3 6 5.686 6 9C6 11.22 7.206 13.157 9 14.197V15.5C9 16.052 9.448 16.5 10 16.5H14C14.552 16.5 15 16.052 15 15.5V14.197C16.794 13.157 18 11.22 18 9C18 5.686 15.314 3 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <h3>Still have questions?</h3>
+              </div>
+              <p class="gradient-card-text">
+                We’re happy to help. Reach out to discuss your dental implant requirements and explore how GMH Implant can support your surgical success.
+              </p>
+            </div>
+            <div class="cp-bot-right-tab">
+              <a href="#inquiry" class="btn btn-primary">
+                <span>Contact us</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-right">
+        <div class="accordion-list">
+          {faqItems.map((item, idx) => (
+            <details class="accordion-item" open={idx === 0} data-anim="fadeIn" data-delay={String(idx * 50)}>
+              <summary class="accordion-summary">
+                <span>{item.question}</span>
+                <svg class="accordion-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="accordion-content">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROFESSIONAL CONSULTATION & INQUIRY (EXACT BLUE MICROSCOPIC GLASS LAYOUT) -->
+  <section class="consultation-band" id="inquiry">
+    <div class="container consultation-grid">
+      <div class="consultation-glass-card" data-anim="slideInUp">
+        <div>
+          <p class="consult-eyebrow">GMH DENTAL IMPLANT SYSTEM</p>
+          <h2>Professional<br />Consultation &amp; Inquiry</h2>
+          <p class="consult-intro">
+            Schedule a consultation or submit an official inquiry to connect with our clinical and technical advisory team.
+          </p>
+        </div>
+
+        <div class="consult-bottom">
+          <p class="consult-sub">
+            Explore how GMH Dental Implant solutions can support your clinic, practice, or distribution network.
+          </p>
+          <ul class="consult-checklist">
+            <li>✓ Review clinical and prosthetic system requirements</li>
+            <li>✓ Discuss procurement, distribution, and partnership terms</li>
+            <li>✓ Receive tailored product specifications and documentation</li>
+          </ul>
+
+          <div class="consult-contact-pills">
+            <a href="tel:+493000000000" class="consult-pill">
+              <span class="pill-label">CALL US AT:</span>
+              <span class="pill-val">+49 30 XXXXXXXX</span>
+            </a>
+            <a href="mailto:info@gmhimplant.com" class="consult-pill">
+              <span class="pill-label">EMAIL US:</span>
+              <span class="pill-val">info@gmhimplant.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="consultation-form-card" data-anim="slideInUp" data-delay="50">
+        <div class="form-card-head">
+          <svg class="form-head-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6.8 3.5H4.8C4.1 3.5 3.5 4.1 3.5 4.8C3.5 13.5 10.5 20.5 19.2 20.5C19.9 20.5 20.5 19.9 20.5 19.2V17.2C20.5 16.5 20 16 19.3 15.9L16.3 15.4C15.8 15.3 15.3 15.5 15 15.9L14.1 17.1C11.7 15.9 8.1 12.3 6.9 9.9L8.1 9C8.5 8.7 8.7 8.2 8.6 7.7L8.1 4.7C8 4 7.5 3.5 6.8 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h3>Request a Consultation</h3>
+          <p>
+            Please provide your details and inquiry scope below. Our technical representatives will respond within one business day.
+          </p>
+        </div>
+
+        <form
+          class="consult-form"
+          onsubmit="event.preventDefault(); this.querySelector('.form-status').hidden = false; this.reset();"
+        >
+          <label class="field">
+            <span>FULL NAME</span>
+            <input type="text" name="name" placeholder="Dr. Alex Weber" required />
+          </label>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>PHONE</span>
+              <input type="tel" name="phone" placeholder="+49 30 ..." />
+            </label>
+            <label class="field">
+              <span>BUSINESS EMAIL</span>
+              <input type="email" name="email" placeholder="doctor@clinic.com" required />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>CLINIC / COMPANY NAME</span>
+              <input type="text" name="company" placeholder="Clinic or Distributor" />
+            </label>
+            <label class="field">
+              <span>SELECT CATEGORY</span>
+              <select name="category">
+                <option value="Prosthetic Solutions">Prosthetic Solutions</option>
+                <option value="Implant Fixtures">Implant Fixtures</option>
+                <option value="Healing Components">Healing Components</option>
+                <option value="Digital Components">Digital Components</option>
+                <option value="Distribution & Partnership">Distribution &amp; Partnership</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>INQUIRY DETAILS</span>
+            <textarea name="details" rows="4" placeholder="Tell us about your clinical or prosthetic requirements..." required></textarea>
+          </label>
+
+          <p class="gdpr-note">
+            Your information will be processed strictly in accordance with GDPR and professional privacy standards.
+          </p>
+
+          <button type="submit" class="btn btn-primary consult-submit">
+            <span>Submit Inquiry</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <p class="form-status" hidden>
+            Thank you. Your consultation request has been received.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const track = document.getElementById('prosthetic-carousel');
+  const prevBtn = document.getElementById('prosthetic-prev');
+  const nextBtn = document.getElementById('prosthetic-next');
+
+  if (track && prevBtn && nextBtn) {
+    const uniqueCount = 8;
+    let currentIndex = 0;
+
+    const getStep = () => {
+      const card = track.querySelector('.prosthetic-card-shell') as HTMLElement | null;
+      return card ? card.offsetWidth + 20 : 350;
+    };
+
+    const goNext = () => {
+      const step = getStep();
+      currentIndex += 1;
+      track.scrollTo({ left: currentIndex * step, behavior: 'smooth' });
+      if (currentIndex >= uniqueCount) {
+        window.setTimeout(() => {
+          currentIndex = 0;
+          track.scrollTo({ left: 0, behavior: 'auto' });
+        }, 550);
+      }
+    };
+
+    const goPrev = () => {
+      const step = getStep();
+      if (currentIndex <= 0) {
+        currentIndex = uniqueCount;
+        track.scrollTo({ left: currentIndex * step, behavior: 'auto' });
+      }
+      currentIndex -= 1;
+      track.scrollTo({ left: currentIndex * step, behavior: 'smooth' });
+    };
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+
+    let timer = window.setInterval(goNext, 3000);
+    track.addEventListener('mouseenter', () => window.clearInterval(timer));
+    track.addEventListener('mouseleave', () => {
+      timer = window.setInterval(goNext, 3000);
+    });
+  }
+</script>
+
+<style>
+  /* 1. PRODUCT HERO */
+  .product-hero {
+    background: var(--gradient-inner-header);
+    padding: 158px 0 76px;
+  }
+
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-accent-3);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb-home svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .product-hero-title {
+    font-size: 54px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--color-black);
+    margin-bottom: 18px;
+  }
+
+  .product-hero-subtitle {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-accent-3);
+    max-width: 720px;
+  }
+
+  /* 2. RESTORATIVE CAROUSEL */
+  .restorative-section {
+    padding: 72px 0 88px;
+  }
+
+  .restorative-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+    padding-inline: 0;
+  }
+
+  .restorative-heading-col {
+    max-width: 720px;
+  }
+
+  .restorative-intro {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    max-width: 600px;
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .carousel-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-white);
+    color: var(--color-black);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s var(--ease-smooth);
+  }
+
+  .carousel-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .carousel-btn:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+    border-color: var(--color-black);
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .prosthetic-card-shell {
+    display: block;
+    position: relative;
+    flex: 0 0 330px;
+    min-height: 523px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .prosthetic-card-shell:hover .btn-primary {
+    background-color: var(--color-accent-1);
+    border-color: var(--color-accent-1);
+  }
+
+  .prosthetic-card-shell:hover .btn svg {
+    transform: translateX(3px);
+  }
+
+  .prosthetic-card-surface {
+    position: relative;
+    height: 100%;
+    min-height: 523px;
+    background: var(--color-surface-warm);
+    border-radius: var(--radius-card);
+    padding: 36px 26px 96px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .prosthetic-card-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient-blue-card);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-smooth);
+    z-index: 0;
+  }
+
+  .prosthetic-card-shell:hover .prosthetic-card-surface::before {
+    opacity: 1;
+  }
+
+  .prosthetic-card-img,
+  .prosthetic-card-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .prosthetic-card-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .prosthetic-card-img img {
+    max-height: 175px;
+    max-width: 85%;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.35s var(--ease-smooth);
+  }
+
+  .prosthetic-card-shell:hover .prosthetic-card-img img {
+    transform: scale(1.05);
+  }
+
+  .prosthetic-card-content {
+    text-align: center;
+  }
+
+  .prosthetic-card-content h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: var(--color-black);
+  }
+
+  .prosthetic-card-content p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  /* 3. FAQ */
+  .faq-section {
+    padding: 88px 0 108px;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .faq-left {
+    position: sticky;
+    top: 96px;
+  }
+
+  .faq-title {
+    margin-bottom: 44px;
+  }
+
+  .notch-card-shell {
+    position: relative;
+    max-width: 380px;
+  }
+
+  .gradient-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--gradient-blue-card);
+    border-radius: var(--radius-card);
+    padding: 40px 36px 96px;
+    min-height: 320px;
+  }
+
+  .faq-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .faq-card-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-white);
+    flex-shrink: 0;
+  }
+
+  .faq-card-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-black);
+  }
+
+  .gradient-card-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-accent-3);
+  }
+
+  .accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .accordion-item {
+    background: var(--color-surface-warm);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .accordion-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 26px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-black);
+    cursor: pointer;
+  }
+
+  .accordion-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion-chevron {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.35s var(--ease-smooth);
+  }
+
+  .accordion-item[open] .accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  .accordion-content {
+    padding: 0 26px 22px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  /* 4. CONSULTATION BLUE MICROSCOPIC BAND (EXACT implant_coating.webp) */
+  .consultation-band {
+    position: relative;
+    padding: 80px 0;
+    background-image: url('/images/implant_coating.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .consultation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .consultation-glass-card {
+    background: rgba(15, 38, 66, 0.62);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-card);
+    padding: 48px 40px;
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .consult-eyebrow {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 14px;
+  }
+
+  .consultation-glass-card h2 {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.12;
+    margin-bottom: 18px;
+  }
+
+  .consult-intro,
+  .consult-sub {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .consult-sub {
+    margin-bottom: 18px;
+  }
+
+  .consult-checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 28px;
+  }
+
+  .consult-contact-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .consult-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .consult-pill:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .pill-label {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .pill-val {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-white);
+  }
+
+  .consultation-form-card {
+    background: var(--color-surface-warm);
+    border-radius: var(--radius-card);
+    padding: 44px 40px;
+  }
+
+  .form-card-head {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .form-head-icon {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .form-card-head h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--color-black);
+    margin-bottom: 8px;
+  }
+
+  .form-card-head p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .consult-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .field span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    color: var(--color-accent-3);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--color-black);
+    outline: none;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--color-accent-1);
+  }
+
+  .gdpr-note {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+  }
+
+  .consult-submit {
+    align-self: flex-start;
+  }
+
+  .form-status {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-accent-1);
+  }
+
+  @media (max-width: 1024px) {
+    .faq-grid,
+    .consultation-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .faq-left {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-hero {
+      padding: 120px 0 48px;
+    }
+
+    .product-hero-title {
+      font-size: 36px;
+    }
+
+    .restorative-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .prosthetic-card-shell {
+      flex: 0 0 84vw;
+      min-height: 460px;
+    }
+
+    .prosthetic-card-surface {
+      min-height: 460px;
+    }
+
+    .consultation-glass-card,
+    .consultation-form-card {
+      padding: 28px 20px;
+    }
+
+    .consultation-glass-card h2 {
+      font-size: 30px;
+    }
+
+    .form-row-2,
+    .consult-contact-pills {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

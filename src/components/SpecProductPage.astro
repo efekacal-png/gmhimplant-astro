@@ -1,0 +1,328 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ConsultationBand from './ConsultationBand.astro';
+
+export interface SpecBand {
+  title: string;
+  caption: string;
+  image: string;
+  surface: 'warm' | 'white';
+  hasClip: boolean;
+  columns: string[][];
+  notes: string[];
+}
+
+interface Props {
+  title: string;
+  h1: string;
+  subtitle: string;
+  parentLabel?: string;
+  parentHref?: string;
+  bands: SpecBand[];
+}
+
+const {
+  title,
+  h1,
+  subtitle,
+  parentLabel,
+  parentHref,
+  bands,
+} = Astro.props;
+
+function transposeColumns(cols: string[][]): string[][] {
+  if (!cols.length) return [];
+  const maxRows = Math.max(...cols.map((c) => c.length));
+  const rows: string[][] = [];
+  for (let r = 0; r < maxRows; r++) {
+    rows.push(cols.map((c) => c[r] ?? '—'));
+  }
+  return rows;
+}
+---
+
+<Layout
+  title={title}
+  description={subtitle}
+  headerVariant="inner"
+  activePath="/products/"
+>
+  <section class="product-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb-home" aria-label="Home">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 2L2 7V14H6V10H10V14H14V7L8 2Z" />
+          </svg>
+        </a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/products/">Products</a>
+        {parentLabel && parentHref && (
+          <>
+            <span class="breadcrumb-sep">/</span>
+            <a href={parentHref}>{parentLabel}</a>
+          </>
+        )}
+      </nav>
+
+      <h1 class="product-hero-title" data-anim="slideInUp">{h1}</h1>
+      <p class="product-hero-subtitle" data-anim="fadeIn" data-delay="50">{subtitle}</p>
+    </div>
+  </section>
+
+  {bands.map((band) => {
+    const rows = transposeColumns(band.columns);
+    const colCount = band.columns.length;
+    return (
+      <section class={`spec-section spec-section--${band.surface} ${band.hasClip ? 'cp-top-bottom' : ''}`}>
+        <div class="container spec-grid">
+          <div class="spec-visual-card" data-anim="zoomIn">
+            <div class="spec-visual-img">
+              <img src={band.image} alt={band.title} decoding="async" />
+            </div>
+            <div class="spec-visual-divider" aria-hidden="true"></div>
+            <p class="spec-visual-caption">{band.caption || band.title}</p>
+          </div>
+
+          <div class="spec-table-card" data-anim="slideInUp" data-delay="50">
+            <h2 class="spec-heading">{band.title}</h2>
+
+            <div class="spec-matrix-wrap">
+              <div
+                class="spec-matrix"
+                style={`--cols: ${colCount};`}
+                role="table"
+                aria-label={band.title}
+              >
+                {rows.map((row, rIdx) => (
+                  <div
+                    class={`matrix-row ${rIdx === 0 || (rIdx === 1 && row.some((c) => /CODE|BRIDGE|SINGLE|DIAMETER|GINGIVAL/i.test(c))) ? 'matrix-head' : ''}`}
+                    role="row"
+                  >
+                    {row.map((cell) => (
+                      <div class="matrix-cell" role={rIdx === 0 ? 'columnheader' : 'cell'}>
+                        {cell}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {band.notes.length > 0 && (
+              <div class="spec-notes">
+                {band.notes.map((note) => (
+                  <p class="spec-note">{note}</p>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <ConsultationBand defaultCategory={parentLabel || h1} />
+</Layout>
+
+<style>
+  .product-hero {
+    background: var(--gradient-inner-header);
+    padding: 158px 0 76px;
+  }
+
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-accent-3);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb-home svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-accent-1);
+  }
+
+  .product-hero-title {
+    font-size: 54px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--color-black);
+    margin-bottom: 18px;
+  }
+
+  .product-hero-subtitle {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-accent-3);
+    max-width: 760px;
+  }
+
+  .spec-section--warm {
+    background: var(--color-surface-warm);
+    padding: 165px 0 135px;
+  }
+
+  .spec-section--white {
+    background: var(--color-white);
+    padding: 88px 0 108px;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .spec-visual-card {
+    background: transparent;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 36px 28px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .spec-visual-img {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .spec-visual-img img {
+    width: 280px;
+    height: 280px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .spec-visual-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--color-border-subtle);
+    margin: 24px 0 18px;
+  }
+
+  .spec-visual-caption {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: var(--color-black);
+    text-align: center;
+  }
+
+  .spec-table-card {
+    min-width: 0;
+    background: transparent;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .spec-heading {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-black);
+    margin-bottom: 28px;
+  }
+
+  .spec-matrix-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .spec-matrix {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 420px;
+  }
+
+  .matrix-row {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(95px, 1fr));
+    gap: 8px;
+  }
+
+  .matrix-cell {
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 8px;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.72);
+    background: var(--color-white);
+  }
+
+  .matrix-head .matrix-cell {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.65);
+  }
+
+  .spec-notes {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .spec-note {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 1024px) {
+    .spec-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-hero {
+      padding: 120px 0 48px;
+    }
+
+    .product-hero-title {
+      font-size: 36px;
+    }
+
+    .spec-section--warm,
+    .spec-section--white {
+      padding: 56px 0;
+    }
+
+    .spec-table-card {
+      padding: 28px 20px;
+    }
+
+    .spec-heading {
+      font-size: 26px;
+    }
+  }
+</style>

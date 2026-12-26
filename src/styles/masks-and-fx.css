@@ -1,0 +1,92 @@
+/* Exact Vamtam / GMH Implant Clip-Path Masks & Scroll Animations */
+/* Extracted directly from https://gmhimplant.com/ getComputedStyle */
+
+/* 1a. Hero bottom-only curved step-notch */
+.cp-bottom-only {
+  clip-path: polygon(0px 0px, 100% 0px, calc(100% - 0.232px) calc(100% - 0.982px), 320.251px calc(100% - 0.982px), 320.251px calc(100% - 0.982px), 315.968px calc(100% - 0.93751px), 311.671px calc(100% - 0.86392px), 307.358px calc(100% - 0.85105px), 303.031px calc(100% - 0.98872px), 298.688px calc(100% - 1.36675px), 294.331px calc(100% - 2.07496px), 289.958px calc(100% - 3.20317px), 285.571px calc(100% - 4.8412px), 281.168px calc(100% - 7.07887px), 276.751px calc(100% - 10.006px), 276.751px calc(100% - 10.006px), 271.948px calc(100% - 14.2115px), 267.059px calc(100% - 18.6239px), 262.224px calc(100% - 23.091px), 257.58px calc(100% - 27.4604px), 253.267px calc(100% - 31.5796px), 249.422px calc(100% - 35.2964px), 246.184px calc(100% - 38.4584px), 243.693px calc(100% - 40.9133px), 242.085px calc(100% - 42.5086px), 241.501px calc(100% - 43.092px), 241.501px calc(100% - 43.092px), 236.07px calc(100% - 49.0014px), 230.275px calc(100% - 53.7333px), 224.336px calc(100% - 57.4185px), 218.473px calc(100% - 60.1879px), 212.907px calc(100% - 62.1722px), 207.858px calc(100% - 63.5024px), 203.548px calc(100% - 64.3092px), 200.196px calc(100% - 64.7235px), 198.023px calc(100% - 64.8762px), 197.25px calc(100% - 64.898px), 45.75px calc(100% - 64.898px), 45.75px calc(100% - 64.898px), 34.263px calc(100% - 65.9931px), 24.864px calc(100% - 68.965px), 17.3461px calc(100% - 73.3445px), 11.5021px calc(100% - 78.6623px), 7.12505px calc(100% - 84.4494px), 4.00804px calc(100% - 90.2364px), 1.94402px calc(100% - 95.5542px), 0.726012px calc(100% - 99.9335px), 0.147004px calc(100% - 102.905px), 1.38672e-31px calc(100% - 104px), 0px 0px, 0.132812px 0px);
+  -webkit-clip-path: polygon(0px 0px, 100% 0px, calc(100% - 0.232px) calc(100% - 0.982px), 320.251px calc(100% - 0.982px), 320.251px calc(100% - 0.982px), 315.968px calc(100% - 0.93751px), 311.671px calc(100% - 0.86392px), 307.358px calc(100% - 0.85105px), 303.031px calc(100% - 0.98872px), 298.688px calc(100% - 1.36675px), 294.331px calc(100% - 2.07496px), 289.958px calc(100% - 3.20317px), 285.571px calc(100% - 4.8412px), 281.168px calc(100% - 7.07887px), 276.751px calc(100% - 10.006px), 276.751px calc(100% - 10.006px), 271.948px calc(100% - 14.2115px), 267.059px calc(100% - 18.6239px), 262.224px calc(100% - 23.091px), 257.58px calc(100% - 27.4604px), 253.267px calc(100% - 31.5796px), 249.422px calc(100% - 35.2964px), 246.184px calc(100% - 38.4584px), 243.693px calc(100% - 40.9133px), 242.085px calc(100% - 42.5086px), 241.501px calc(100% - 43.092px), 241.501px calc(100% - 43.092px), 236.07px calc(100% - 49.0014px), 230.275px calc(100% - 53.7333px), 224.336px calc(100% - 57.4185px), 218.473px calc(100% - 60.1879px), 212.907px calc(100% - 62.1722px), 207.858px calc(100% - 63.5024px), 203.548px calc(100% - 64.3092px), 200.196px calc(100% - 64.7235px), 198.023px calc(100% - 64.8762px), 197.25px calc(100% - 64.898px), 45.75px calc(100% - 64.898px), 45.75px calc(100% - 64.898px), 34.263px calc(100% - 65.9931px), 24.864px calc(100% - 68.965px), 17.3461px calc(100% - 73.3445px), 11.5021px calc(100% - 78.6623px), 7.12505px calc(100% - 84.4494px), 4.00804px calc(100% - 90.2364px), 1.94402px calc(100% - 95.5542px), 0.726012px calc(100% - 99.9335px), 0.147004px calc(100% - 102.905px), 1.38672e-31px calc(100% - 104px), 0px 0px, 0.132812px 0px);
+}
+
+/* 1b. Signature top + bottom curved step-notch (Macro Geometry, Product Spec Ø4.0) */
+.cp-top-bottom {
+  clip-path: polygon(0.132812px 0px, 0.132812px 0px, 0.610648px 2.55057px, 1.58741px 6.30721px, 3.21634px 10.9226px, 5.65064px 16.0495px, 9.04354px 21.3405px, 13.5483px 26.4483px, 19.3181px 31.0256px, 26.5061px 34.7252px, 35.2657px 37.1996px, 45.75px 38.1016px, 197.25px 38.1016px, 197.25px 38.1016px, 198.023px 38.1234px, 200.196px 38.2761px, 203.548px 38.6904px, 207.858px 39.4972px, 212.906px 40.8275px, 218.472px 42.8119px, 224.335px 45.5813px, 230.274px 49.2666px, 236.069px 53.9986px, 241.5px 59.9082px, 241.5px 59.9082px, 242.062px 60.4692px, 243.654px 62.0498px, 246.137px 64.4966px, 249.372px 67.6563px, 253.219px 71.3755px, 257.538px 75.5007px, 262.19px 79.8786px, 267.036px 84.3557px, 271.936px 88.7787px, 276.75px 92.9941px, 276.75px 92.9941px, 281.168px 95.9212px, 285.57px 98.1589px, 289.958px 99.7969px, 294.33px 100.925px, 298.688px 101.633px, 303.03px 102.011px, 307.358px 102.149px, 311.671px 102.136px, 315.968px 102.062px, 320.251px 102.018px, calc(100% - 0.232px) 102.018px, calc(100% - 0.232px) calc(100% - 0.982px), 320.251px calc(100% - 0.982px), 320.251px calc(100% - 0.982px), 315.968px calc(100% - 0.93751px), 311.671px calc(100% - 0.86392px), 307.358px calc(100% - 0.85105px), 303.031px calc(100% - 0.98872px), 298.688px calc(100% - 1.36675px), 294.331px calc(100% - 2.07496px), 289.958px calc(100% - 3.20317px), 285.571px calc(100% - 4.8412px), 281.168px calc(100% - 7.07887px), 276.751px calc(100% - 10.006px), 276.751px calc(100% - 10.006px), 271.948px calc(100% - 14.2115px), 267.059px calc(100% - 18.6239px), 262.224px calc(100% - 23.091px), 257.58px calc(100% - 27.4604px), 253.267px calc(100% - 31.5796px), 249.422px calc(100% - 35.2964px), 246.184px calc(100% - 38.4584px), 243.693px calc(100% - 40.9133px), 242.085px calc(100% - 42.5086px), 241.501px calc(100% - 43.092px), 241.501px calc(100% - 43.092px), 236.07px calc(100% - 49.0014px), 230.275px calc(100% - 53.7333px), 224.336px calc(100% - 57.4185px), 218.473px calc(100% - 60.1879px), 212.907px calc(100% - 62.1722px), 207.858px calc(100% - 63.5024px), 203.548px calc(100% - 64.3092px), 200.196px calc(100% - 64.7235px), 198.023px calc(100% - 64.8762px), 197.25px calc(100% - 64.898px), 45.75px calc(100% - 64.898px), 45.75px calc(100% - 64.898px), 34.263px calc(100% - 65.9931px), 24.864px calc(100% - 68.965px), 17.3461px calc(100% - 73.3445px), 11.5021px calc(100% - 78.6623px), 7.12505px calc(100% - 84.4494px), 4.00804px calc(100% - 90.2364px), 1.94402px calc(100% - 95.5542px), 0.726012px calc(100% - 99.9335px), 0.147004px calc(100% - 102.905px), 1.38672e-31px calc(100% - 104px), 0px 0px, 0.132812px 0px);
+  -webkit-clip-path: polygon(0.132812px 0px, 0.132812px 0px, 0.610648px 2.55057px, 1.58741px 6.30721px, 3.21634px 10.9226px, 5.65064px 16.0495px, 9.04354px 21.3405px, 13.5483px 26.4483px, 19.3181px 31.0256px, 26.5061px 34.7252px, 35.2657px 37.1996px, 45.75px 38.1016px, 197.25px 38.1016px, 197.25px 38.1016px, 198.023px 38.1234px, 200.196px 38.2761px, 203.548px 38.6904px, 207.858px 39.4972px, 212.906px 40.8275px, 218.472px 42.8119px, 224.335px 45.5813px, 230.274px 49.2666px, 236.069px 53.9986px, 241.5px 59.9082px, 241.5px 59.9082px, 242.062px 60.4692px, 243.654px 62.0498px, 246.137px 64.4966px, 249.372px 67.6563px, 253.219px 71.3755px, 257.538px 75.5007px, 262.19px 79.8786px, 267.036px 84.3557px, 271.936px 88.7787px, 276.75px 92.9941px, 276.75px 92.9941px, 281.168px 95.9212px, 285.57px 98.1589px, 289.958px 99.7969px, 294.33px 100.925px, 298.688px 101.633px, 303.03px 102.011px, 307.358px 102.149px, 311.671px 102.136px, 315.968px 102.062px, 320.251px 102.018px, calc(100% - 0.232px) 102.018px, calc(100% - 0.232px) calc(100% - 0.982px), 320.251px calc(100% - 0.982px), 320.251px calc(100% - 0.982px), 315.968px calc(100% - 0.93751px), 311.671px calc(100% - 0.86392px), 307.358px calc(100% - 0.85105px), 303.031px calc(100% - 0.98872px), 298.688px calc(100% - 1.36675px), 294.331px calc(100% - 2.07496px), 289.958px calc(100% - 3.20317px), 285.571px calc(100% - 4.8412px), 281.168px calc(100% - 7.07887px), 276.751px calc(100% - 10.006px), 276.751px calc(100% - 10.006px), 271.948px calc(100% - 14.2115px), 267.059px calc(100% - 18.6239px), 262.224px calc(100% - 23.091px), 257.58px calc(100% - 27.4604px), 253.267px calc(100% - 31.5796px), 249.422px calc(100% - 35.2964px), 246.184px calc(100% - 38.4584px), 243.693px calc(100% - 40.9133px), 242.085px calc(100% - 42.5086px), 241.501px calc(100% - 43.092px), 241.501px calc(100% - 43.092px), 236.07px calc(100% - 49.0014px), 230.275px calc(100% - 53.7333px), 224.336px calc(100% - 57.4185px), 218.473px calc(100% - 60.1879px), 212.907px calc(100% - 62.1722px), 207.858px calc(100% - 63.5024px), 203.548px calc(100% - 64.3092px), 200.196px calc(100% - 64.7235px), 198.023px calc(100% - 64.8762px), 197.25px calc(100% - 64.898px), 45.75px calc(100% - 64.898px), 45.75px calc(100% - 64.898px), 34.263px calc(100% - 65.9931px), 24.864px calc(100% - 68.965px), 17.3461px calc(100% - 73.3445px), 11.5021px calc(100% - 78.6623px), 7.12505px calc(100% - 84.4494px), 4.00804px calc(100% - 90.2364px), 1.94402px calc(100% - 95.5542px), 0.726012px calc(100% - 99.9335px), 0.147004px calc(100% - 102.905px), 1.38672e-31px calc(100% - 104px), 0px 0px, 0.132812px 0px);
+}
+
+/* 2. Curved bottom-right white cutout badge behind card CTA buttons */
+.cp-bot-right-tab {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 16px 0 0 42px;
+}
+
+.cp-bot-right-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  border-top-left-radius: 36px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cp-bot-right-tab > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. Curved top-left badge notch mask (Blog / Insights cards) */
+.cp-blog-card {
+  clip-path: polygon(calc(100% - 20px) 0px, calc(100% - 20px) 0px, calc(100% - 16.7558px) 0.261766px, calc(100% - 13.6783px) 1.01961px, calc(100% - 10.8087px) 2.23236px, calc(100% - 8.18813px) 3.85884px, calc(100% - 5.85775px) 5.85787px, calc(100% - 3.85875px) 8.18826px, calc(100% - 2.23231px) 10.8089px, calc(100% - 1.01958px) 13.6785px, calc(100% - 0.261758px) 16.7559px, 100% 20px, 100% calc(100% - 20px), 100% calc(100% - 20px), calc(100% - 0.261758px) calc(100% - 16.7558px), calc(100% - 1.01958px) calc(100% - 13.6783px), calc(100% - 2.23231px) calc(100% - 10.8087px), calc(100% - 3.85875px) calc(100% - 8.18813px), calc(100% - 5.85775px) calc(100% - 5.85775px), calc(100% - 8.18813px) calc(100% - 3.85875px), calc(100% - 10.8087px) calc(100% - 2.23231px), calc(100% - 13.6783px) calc(100% - 1.01958px), calc(100% - 16.7558px) calc(100% - 0.261758px), calc(100% - 20px) 100%, calc(100% - 20px) 100%, calc(100% - 24.914px) 100%, calc(100% - 38.5524px) 100%, calc(100% - 59.2592px) 100%, calc(100% - 85.3788px) 100%, calc(100% - 115.256px) 100%, calc(100% - 147.234px) 100%, calc(100% - 179.657px) 100%, calc(100% - 210.871px) 100%, calc(100% - 239.218px) 100%, calc(100% - 263.044px) 100%, 148.956px 100%, 141.742px calc(100% - 0.868261px), 135.78px calc(100% - 3.26905px), 130.744px calc(100% - 6.81987px), 126.31px calc(100% - 11.1382px), 122.156px calc(100% - 15.8416px), 117.956px calc(100% - 20.5476px), 113.387px calc(100% - 24.8736px), 108.124px calc(100% - 28.4372px), 101.845px calc(100% - 30.8558px), 94.2236px calc(100% - 31.747px), 22.2305px calc(100% - 31.747px), 22.2305px calc(100% - 31.747px), 16.1974px calc(100% - 32.2576px), 11.3684px calc(100% - 33.6435px), 7.60943px calc(100% - 35.6861px), 4.78647px calc(100% - 38.1666px), 2.76552px calc(100% - 40.8664px), 1.41254px calc(100% - 43.5667px), 0.593522px calc(100% - 46.049px), 0.17444px calc(100% - 48.0944px), 0.0212732px calc(100% - 49.4843px), 0px calc(100% - 50px), 0px 20px, 0px 20px, 0.261766px 16.7559px, 1.01961px 13.6785px, 2.23236px 10.8089px, 3.85884px 8.18826px, 5.85787px 5.85787px, 8.18826px 3.85884px, 10.8089px 2.23236px, 13.6785px 1.01961px, 16.7559px 0.261766px, 20px 0px, calc(100% - 20px) 0px);
+  -webkit-clip-path: polygon(calc(100% - 20px) 0px, calc(100% - 20px) 0px, calc(100% - 16.7558px) 0.261766px, calc(100% - 13.6783px) 1.01961px, calc(100% - 10.8087px) 2.23236px, calc(100% - 8.18813px) 3.85884px, calc(100% - 5.85775px) 5.85787px, calc(100% - 3.85875px) 8.18826px, calc(100% - 2.23231px) 10.8089px, calc(100% - 1.01958px) 13.6785px, calc(100% - 0.261758px) 16.7559px, 100% 20px, 100% calc(100% - 20px), 100% calc(100% - 20px), calc(100% - 0.261758px) calc(100% - 16.7558px), calc(100% - 1.01958px) calc(100% - 13.6783px), calc(100% - 2.23231px) calc(100% - 10.8087px), calc(100% - 3.85875px) calc(100% - 8.18813px), calc(100% - 5.85775px) calc(100% - 5.85775px), calc(100% - 8.18813px) calc(100% - 3.85875px), calc(100% - 10.8087px) calc(100% - 2.23231px), calc(100% - 13.6783px) calc(100% - 1.01958px), calc(100% - 16.7558px) calc(100% - 0.261758px), calc(100% - 20px) 100%, calc(100% - 20px) 100%, calc(100% - 24.914px) 100%, calc(100% - 38.5524px) 100%, calc(100% - 59.2592px) 100%, calc(100% - 85.3788px) 100%, calc(100% - 115.256px) 100%, calc(100% - 147.234px) 100%, calc(100% - 179.657px) 100%, calc(100% - 210.871px) 100%, calc(100% - 239.218px) 100%, calc(100% - 263.044px) 100%, 148.956px 100%, 141.742px calc(100% - 0.868261px), 135.78px calc(100% - 3.26905px), 130.744px calc(100% - 6.81987px), 126.31px calc(100% - 11.1382px), 122.156px calc(100% - 15.8416px), 117.956px calc(100% - 20.5476px), 113.387px calc(100% - 24.8736px), 108.124px calc(100% - 28.4372px), 101.845px calc(100% - 30.8558px), 94.2236px calc(100% - 31.747px), 22.2305px calc(100% - 31.747px), 22.2305px calc(100% - 31.747px), 16.1974px calc(100% - 32.2576px), 11.3684px calc(100% - 33.6435px), 7.60943px calc(100% - 35.6861px), 4.78647px calc(100% - 38.1666px), 2.76552px calc(100% - 40.8664px), 1.41254px calc(100% - 43.5667px), 0.593522px calc(100% - 46.049px), 0.17444px calc(100% - 48.0944px), 0.0212732px calc(100% - 49.4843px), 0px calc(100% - 50px), 0px 20px, 0px 20px, 0.261766px 16.7559px, 1.01961px 13.6785px, 2.23236px 10.8089px, 3.85884px 8.18826px, 5.85787px 5.85787px, 8.18826px 3.85884px, 10.8089px 2.23236px, 13.6785px 1.01961px, 16.7559px 0.261766px, 20px 0px, calc(100% - 20px) 0px);
+}
+
+@media (max-width: 767px) {
+  .cp-top-bottom,
+  .cp-bottom-only {
+    clip-path: none;
+    -webkit-clip-path: none;
+  }
+}
+
+/* Scroll-Reveal Animations matching Elementor / Vamtam (slideInUp, slideInDown, fadeIn, zoomIn) */
+[data-anim] {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-anim="slideInUp"] { transform: translateY(30px); }
+[data-anim="slideInDown"] { transform: translateY(-20px); }
+[data-anim="zoomIn"] { transform: scale(0.93); }
+[data-anim="fadeIn"] { transform: none; }
+
+[data-anim].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-delay="50"] { transition-delay: 50ms; }
+[data-delay="100"] { transition-delay: 100ms; }
+[data-delay="150"] { transition-delay: 150ms; }
+[data-delay="200"] { transition-delay: 200ms; }
+
+@keyframes pulseGrow {
+  to { transform: scale(1.1); }
+}
+
+.social-btn:hover {
+  animation: pulseGrow 0.3s linear infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

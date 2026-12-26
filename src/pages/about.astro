@@ -1,0 +1,607 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ConsultationBand from '../components/ConsultationBand.astro';
+import { productSystems, whyGmhItems } from '../data/site';
+
+const quickFacts = [
+  {
+    label: 'WHAT WE DO',
+    text: 'Precision implant manufacturing, digital components, and prosthetic solutions',
+  },
+  {
+    label: 'HOW WE ENGAGE',
+    text: 'Direct clinical supply, global distribution partnerships, and technical support',
+  },
+  {
+    label: 'OUR COMMITMENT',
+    text: 'Engineered to strict European standards for 100% CNC-milled accuracy by design',
+  },
+  {
+    label: 'WHERE',
+    text: 'Worldwide / Global (HQ in Düsseldorf, Germany)',
+  },
+];
+---
+
+<Layout
+  title="About – GMH Implant"
+  description="GMH Implant is a German dental implant company headquartered in Düsseldorf, delivering CNC-milled fixtures, SLA surface tech, and digital CAD/CAM solutions."
+  headerVariant="inner"
+  activePath="/about/"
+>
+  <!-- 1. ABOUT HERO & 4-COLUMN FACTS -->
+  <section class="about-hero">
+    <div class="container">
+      <h1 class="about-title" data-anim="slideInUp">About</h1>
+      <p class="about-lead" data-anim="fadeIn" data-delay="50">
+        We support dental professionals with reliable implant systems—precision engineering, digital CAD/CAM integrations, and comprehensive prosthetic solutions that fit your clinical workflows.
+      </p>
+
+      <div class="facts-grid">
+        {quickFacts.map((fact) => (
+          <div class="fact-item">
+            <p class="fact-label">{fact.label}</p>
+            <p class="fact-text">{fact.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. OUR MISSION (DARK BLACK BAND WITH cp-top-bottom MASK + BLUE METRIC CARD) -->
+  <section class="mission-band cp-top-bottom">
+    <div class="container mission-grid">
+      <div class="mission-left" data-anim="slideInUp">
+        <p class="mission-eyebrow">Our Mission</p>
+        <h2 class="mission-headline">
+          <span class="hl-blue">We manufacture precision dental implant systems that empower clinicians, optimize restorative workflows, and ensure long-term</span>
+          <span class="hl-white"> stability—turning complex cases into predictable clinical outcomes</span>
+        </h2>
+        <p class="mission-p">
+          We believe that modern implant dentistry requires uncompromising reliability. Our goal is to combine advanced CNC manufacturing technologies and international quality standards to provide systems that you and your patients can trust.
+        </p>
+        <p class="mission-p">
+          We bridge the gap between surgical precision and prosthetic flexibility, ensuring that every component we produce—from fully tapered fixtures to digital CAD/CAM libraries—seamlessly integrates into your daily practice.
+        </p>
+      </div>
+
+      <div class="mission-right" data-anim="fadeIn" data-delay="100">
+        <a href="/products/" class="mission-card">
+          <div class="mission-metrics">
+            <div class="m-row">
+              <p class="m-val">100%</p>
+              <p class="m-sub">Precision CNC-Milled Accuracy</p>
+            </div>
+            <div class="m-row">
+              <p class="m-val">SLA</p>
+              <p class="m-sub">Advanced Sandblasted &amp; Acid-Etched Surface</p>
+            </div>
+            <div class="m-row">
+              <p class="m-val">CAD/CAM</p>
+              <p class="m-sub">Fully Open Digital Workflow Compatibility</p>
+            </div>
+          </div>
+          <div class="mission-card-tab">
+            <span class="btn btn-primary">
+              <span>Explore Products</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COMPLETE IMPLANT ECOSYSTEM (CAROUSEL) -->
+  <section class="ecosystem-section">
+    <div class="container-wide">
+      <div class="container ecosystem-header">
+        <div>
+          <p class="eyebrow">COMPLETE IMPLANT ECOSYSTEM</p>
+          <h2 class="section-title">
+            Engineered for maximum prosthetic<br />flexibility and long-term performance
+          </h2>
+        </div>
+
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" id="about-prev" aria-label="Previous system">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="carousel-btn" id="about-next" aria-label="Next system">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-track" id="about-carousel">
+        {[...productSystems, ...productSystems].map((item) => (
+          <a href={item.href} class="product-card-shell">
+            <div class="product-card-surface">
+              <div class="product-card-img">
+                <img src={item.image} alt={item.title} decoding="async" />
+              </div>
+              <div class="product-card-content">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+              <div class="cp-bot-right-tab">
+                <span class="btn btn-primary">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY GMH IMPLANT? -->
+  <section class="why-section">
+    <div class="container why-grid">
+      <div class="why-left">
+        <p class="eyebrow">WHY GMH IMPLANT?</p>
+        <h2 class="section-title why-title">Built for Modern<br />Implant Dentistry</h2>
+        <p class="why-desc">
+          GMH Implant is a German dental implant company focused on delivering reliable, high-quality implant solutions. Our mission is to combine advanced manufacturing technologies, proven implant concepts, and international quality standards to provide clinicians with predictable and long-term treatment outcomes.
+        </p>
+
+        <div class="notch-card-shell">
+          <div class="gradient-card">
+            <p class="metric-value" data-counter="100" data-suffix=" %">100 %</p>
+            <p class="gradient-card-text">
+              Precision &amp; Quality. GMH Implant aims to serve dental professionals worldwide with excellence.
+            </p>
+            <div class="cp-bot-right-tab">
+              <a href="/products/" class="btn btn-primary">
+                <span>Learn more</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-right">
+        <ul class="why-list">
+          {whyGmhItems.map((item) => (
+            <li class="why-list-item">
+              <h3>
+                {item.title} — <span>{item.text}</span>
+              </h3>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONSULTATION BAND -->
+  <ConsultationBand defaultCategory="Distribution & Partnership" />
+</Layout>
+
+<script>
+  const track = document.getElementById('about-carousel');
+  const prev = document.getElementById('about-prev');
+  const next = document.getElementById('about-next');
+  if (track && prev && next) {
+    let idx = 0;
+    const step = () => (track.querySelector('.product-card-shell') as HTMLElement | null)?.offsetWidth || 442;
+    const goNext = () => {
+      idx += 1;
+      track.scrollTo({ left: idx * (step() + 20), behavior: 'smooth' });
+      if (idx >= 4) {
+        window.setTimeout(() => {
+          idx = 0;
+          track.scrollTo({ left: 0, behavior: 'auto' });
+        }, 550);
+      }
+    };
+    prev.addEventListener('click', () => {
+      if (idx <= 0) {
+        idx = 4;
+        track.scrollTo({ left: idx * (step() + 20), behavior: 'auto' });
+      }
+      idx -= 1;
+      track.scrollTo({ left: idx * (step() + 20), behavior: 'smooth' });
+    });
+    next.addEventListener('click', goNext);
+    let timer = window.setInterval(goNext, 3000);
+    track.addEventListener('mouseenter', () => window.clearInterval(timer));
+    track.addEventListener('mouseleave', () => { timer = window.setInterval(goNext, 3000); });
+  }
+</script>
+
+<style>
+  .about-hero {
+    background: var(--gradient-inner-header);
+    padding: 158px 0 64px;
+  }
+
+  .about-title {
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: var(--color-black);
+    margin-bottom: 24px;
+  }
+
+  .about-lead {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-accent-3);
+    max-width: 920px;
+    margin-bottom: 44px;
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .fact-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+  }
+
+  .fact-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-black);
+  }
+
+  /* Mission Black Band */
+  .mission-band {
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 165px 0 145px;
+  }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 400px;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .mission-eyebrow {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--color-white);
+    margin-bottom: 24px;
+  }
+
+  .mission-headline {
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    margin-bottom: 34px;
+  }
+
+  .hl-blue {
+    color: var(--color-hero-blue);
+  }
+
+  .hl-white {
+    color: var(--color-white);
+  }
+
+  .mission-p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 18px;
+    max-width: 680px;
+  }
+
+  .mission-card {
+    display: block;
+    position: relative;
+    background: var(--gradient-blue-card);
+    border-radius: var(--radius-card);
+    padding: 36px 32px 104px;
+    color: var(--color-black);
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .mission-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .m-val {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--color-black);
+    margin-bottom: 4px;
+  }
+
+  .m-sub {
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.72);
+  }
+
+  .mission-card-tab {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 16px 0 0 42px;
+  }
+
+  .mission-card-tab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-black);
+    border-top-left-radius: 36px;
+    z-index: 0;
+  }
+
+  .mission-card-tab > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mission-card:hover .btn-primary {
+    background-color: var(--color-accent-1);
+    border-color: var(--color-accent-1);
+  }
+
+  /* Ecosystem Carousel */
+  .ecosystem-section {
+    padding: 96px 0 64px;
+  }
+
+  .ecosystem-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 44px;
+    padding-inline: 0;
+  }
+
+  .carousel-controls {
+    display: flex;
+    gap: 10px;
+  }
+
+  .carousel-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carousel-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .carousel-btn:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+    border-color: var(--color-black);
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-card-shell {
+    display: block;
+    position: relative;
+    flex: 0 0 442px;
+    min-height: 456px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .product-card-surface {
+    position: relative;
+    height: 100%;
+    min-height: 456px;
+    background: var(--color-surface-warm);
+    border-radius: var(--radius-card);
+    padding: 36px 28px 92px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .product-card-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient-blue-card);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-smooth);
+    z-index: 0;
+  }
+
+  .product-card-shell:hover .product-card-surface::before {
+    opacity: 1;
+  }
+
+  .product-card-img,
+  .product-card-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .product-card-img {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .product-card-img img {
+    max-height: 190px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .product-card-content {
+    text-align: center;
+  }
+
+  .product-card-content h3 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .product-card-content p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  /* Why GMH */
+  .why-section {
+    background: var(--gradient-why-section);
+    padding: 108px 0 96px;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 88px;
+    align-items: start;
+  }
+
+  .why-title {
+    margin-bottom: 22px;
+  }
+
+  .why-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 36px;
+  }
+
+  .notch-card-shell {
+    position: relative;
+    max-width: 380px;
+  }
+
+  .gradient-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--gradient-blue-card);
+    border-radius: var(--radius-card);
+    padding: 40px 36px 96px;
+    min-height: 278px;
+  }
+
+  .metric-value {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .gradient-card-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-accent-3);
+  }
+
+  .why-list {
+    list-style: none;
+  }
+
+  .why-list-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .why-list-item h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .why-list-item h3 span {
+    font-weight: 400;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 1024px) {
+    .facts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mission-grid,
+    .why-grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .about-hero {
+      padding: 120px 0 44px;
+    }
+
+    .about-title {
+      font-size: 38px;
+    }
+
+    .facts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mission-band {
+      padding: 64px 0;
+    }
+
+    .mission-headline {
+      font-size: 26px;
+    }
+
+    .product-card-shell {
+      flex: 0 0 86vw;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Astro build output & cache
+dist/
+.astro/
+
+# Local recon & screenshots (not needed in repository)
+RECON/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# macOS / Editor / Logs
+.DS_Store
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,314 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { insightArticles } from '../data/site';
+
+const featured = insightArticles[0];
+const gridArticles = insightArticles.slice(1);
+---
+
+<Layout
+  title="Articles & Insights – GMH Implant"
+  description="Clinical and scientific articles on dental implantology, SLA surface engineering, biocompatibility, and digital manufacturing."
+  headerVariant="inner"
+  activePath="/articles-insights/"
+>
+  <!-- 1. PAGE TITLE (CLEAN WHITE HEADER) -->
+  <section class="blog-title-section">
+    <div class="container">
+      <h1 class="blog-page-title" data-anim="slideInUp">Articles &amp; Insights</h1>
+    </div>
+  </section>
+
+  <!-- 2. FEATURED ARTICLE BANNER (EXACT #ad1f06e WITH cp-top-bottom MASK) -->
+  <section class="featured-banner cp-top-bottom">
+    <div class="featured-bg" aria-hidden="true">
+      <img src={featured.image} alt="" class="featured-bg-img" />
+      <div class="featured-bg-overlay"></div>
+    </div>
+
+    <div class="container featured-inner">
+      <a href={featured.href} class="featured-grid" data-anim="slideInUp">
+        <div class="featured-media">
+          <span class="insight-badge">{featured.badge}</span>
+          <img src={featured.image} alt={featured.title} decoding="async" />
+        </div>
+
+        <div class="featured-copy">
+          <h2>{featured.title}</h2>
+          <p>{featured.fullExcerpt}</p>
+          <span class="btn btn-read-more">
+            <span>Read more</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. ARTICLES GRID (EXACT 3-COL LOOP GRID #652632d) -->
+  <section class="articles-grid-section">
+    <div class="container">
+      <div class="insights-grid">
+        {gridArticles.map((post, idx) => (
+          <a href={post.href} class="insight-card" data-anim="slideInUp" data-delay={String(idx * 50)}>
+            <div class="insight-media-shell">
+              <span class="insight-badge">{post.badge}</span>
+              <div class="insight-img-wrap cp-blog-card">
+                <img src={post.image} alt={post.title} decoding="async" />
+              </div>
+            </div>
+            <div class="insight-body">
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .blog-title-section {
+    padding: 142px 0 46px;
+    background: var(--color-white);
+  }
+
+  .blog-page-title {
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: var(--color-black);
+  }
+
+  /* Featured Banner */
+  .featured-banner {
+    position: relative;
+    min-height: 760px;
+    padding: 150px 0 130px;
+    margin-bottom: 92px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: #122030;
+  }
+
+  .featured-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .featured-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    filter: blur(20px) brightness(0.62);
+  }
+
+  .featured-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(12, 24, 40, 0.45) 0%, rgba(16, 40, 68, 0.55) 100%);
+  }
+
+  .featured-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 48px;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .featured-media {
+    position: relative;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    aspect-ratio: 730 / 485;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  }
+
+  .featured-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s var(--ease-smooth);
+  }
+
+  .featured-grid:hover .featured-media img {
+    transform: scale(1.04);
+  }
+
+  .featured-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding-inline: 8px;
+  }
+
+  .featured-copy h2 {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-white);
+  }
+
+  .featured-copy p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .btn-read-more {
+    background: var(--color-white);
+    color: var(--color-black);
+    border: 1px solid var(--color-white);
+    margin-top: 6px;
+  }
+
+  .featured-grid:hover .btn-read-more {
+    background: var(--color-black);
+    color: var(--color-white);
+    border-color: var(--color-black);
+  }
+
+  .featured-grid:hover .btn-read-more svg {
+    transform: translateX(3px);
+  }
+
+  /* Grid Cards */
+  .articles-grid-section {
+    padding: 0 0 108px;
+  }
+
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .insight-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .insight-media-shell {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .insight-img-wrap {
+    display: block;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    aspect-ratio: 4 / 3.4;
+    background: var(--color-surface-warm);
+  }
+
+  .insight-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s var(--ease-smooth);
+  }
+
+  .insight-card:hover .insight-img-wrap img {
+    transform: scale(1.05);
+  }
+
+  .insight-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-black);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    padding: 6px 14px;
+    border-radius: 40px;
+  }
+
+  .insight-media-shell .insight-badge {
+    top: 4px;
+    left: 4px;
+  }
+
+  .insight-body h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: var(--color-black);
+    transition: color 0.2s var(--ease-smooth);
+  }
+
+  .insight-card:hover .insight-body h3 {
+    color: var(--color-accent-1);
+  }
+
+  .insight-body p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .featured-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .insights-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .blog-title-section {
+      padding: 112px 0 32px;
+    }
+
+    .blog-page-title {
+      font-size: 38px;
+    }
+
+    .featured-banner {
+      min-height: auto;
+      padding: 56px 0;
+      margin-bottom: 56px;
+    }
+
+    .featured-copy h2 {
+      font-size: 26px;
+    }
+
+    .articles-grid-section {
+      padding: 0 0 64px;
+    }
+
+    .insights-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

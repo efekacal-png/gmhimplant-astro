@@ -1,0 +1,292 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationBand from '../../components/ConsultationBand.astro';
+import { allCatalogProducts } from '../../data/catalog';
+
+const categories = ['All', 'Fixtures & Healing', 'Abutments', 'Prosthetic & Lab', 'Digital'];
+---
+
+<Layout
+  title="Products – GMH Implant"
+  description="Explore the complete GMH Implant product portfolio: implant fixtures, healing components, prosthetic abutments, laboratory components, and digital scanbodies."
+  headerVariant="inner"
+  activePath="/products/"
+>
+  <section class="product-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb-home" aria-label="Home">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 2L2 7V14H6V10H10V14H14V7L8 2Z" />
+          </svg>
+        </a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Products</span>
+      </nav>
+
+      <h1 class="product-hero-title" data-anim="slideInUp">Products</h1>
+      <p class="product-hero-subtitle" data-anim="fadeIn" data-delay="50">
+        Engineered dental implant fixtures, prosthetic abutments, laboratory replicas, and digital CAD/CAM components built under strict German quality standards.
+      </p>
+    </div>
+  </section>
+
+  <section class="catalog-section">
+    <div class="container">
+      <div class="catalog-top">
+        <div>
+          <p class="eyebrow">COMPLETE PORTFOLIO</p>
+          <h2 class="section-title">All GMH Implant Systems</h2>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Product category filter">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`filter-pill ${idx === 0 ? 'is-active' : ''}`}
+              data-filter={cat}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid">
+        {allCatalogProducts.map((item) => (
+          <a href={item.href} class="catalog-card-shell" data-category={item.category}>
+            <div class="catalog-card-surface">
+              <div class="catalog-card-img">
+                <img src={item.image} alt={item.title} decoding="async" />
+              </div>
+              <div class="catalog-card-content">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+              <div class="cp-bot-right-tab">
+                <span class="btn btn-primary">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ConsultationBand defaultCategory="Implant Fixtures" />
+</Layout>
+
+<script>
+  const pills = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
+  const cards = document.querySelectorAll<HTMLElement>('.catalog-card-shell');
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const target = pill.dataset.filter || 'All';
+      pills.forEach((p) => {
+        p.classList.toggle('is-active', p === pill);
+        p.setAttribute('aria-selected', String(p === pill));
+      });
+      cards.forEach((card) => {
+        const match = target === 'All' || card.dataset.category === target;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .product-hero {
+    background: var(--gradient-inner-header);
+    padding: 158px 0 76px;
+  }
+
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-accent-3);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb-home svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .product-hero-title {
+    font-size: 54px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--color-black);
+    margin-bottom: 18px;
+  }
+
+  .product-hero-subtitle {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-accent-3);
+    max-width: 760px;
+  }
+
+  .catalog-section {
+    padding: 72px 0 108px;
+  }
+
+  .catalog-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-pill {
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-white);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-black);
+    transition: all 0.2s var(--ease-smooth);
+  }
+
+  .filter-pill:hover,
+  .filter-pill.is-active {
+    background: var(--color-black);
+    color: var(--color-white);
+    border-color: var(--color-black);
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .catalog-card-shell {
+    display: block;
+    position: relative;
+    min-height: 460px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .catalog-card-shell:hover .btn-primary {
+    background-color: var(--color-accent-1);
+    border-color: var(--color-accent-1);
+  }
+
+  .catalog-card-shell:hover .btn svg {
+    transform: translateX(3px);
+  }
+
+  .catalog-card-surface {
+    position: relative;
+    height: 100%;
+    min-height: 460px;
+    background: var(--color-surface-warm);
+    border-radius: var(--radius-card);
+    padding: 36px 26px 96px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .catalog-card-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient-blue-card);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-smooth);
+    z-index: 0;
+  }
+
+  .catalog-card-shell:hover .catalog-card-surface::before {
+    opacity: 1;
+  }
+
+  .catalog-card-img,
+  .catalog-card-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .catalog-card-img {
+    height: 195px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .catalog-card-img img {
+    max-height: 175px;
+    max-width: 85%;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.35s var(--ease-smooth);
+  }
+
+  .catalog-card-shell:hover .catalog-card-img img {
+    transform: scale(1.05);
+  }
+
+  .catalog-card-content {
+    text-align: center;
+  }
+
+  .catalog-card-content h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: var(--color-black);
+  }
+
+  .catalog-card-content p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .catalog-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-hero {
+      padding: 120px 0 48px;
+    }
+
+    .product-hero-title {
+      font-size: 36px;
+    }
+
+    .catalog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

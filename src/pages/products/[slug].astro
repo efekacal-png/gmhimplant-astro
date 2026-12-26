@@ -1,0 +1,26 @@
+---
+import SpecProductPage from '../../components/SpecProductPage.astro';
+import { specProductPages, type SpecPageEntry } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return Object.values(specProductPages).map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: SpecPageEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<SpecProductPage
+  title={entry.title}
+  h1={entry.h1}
+  subtitle={entry.subtitle}
+  parentLabel={entry.parentLabel}
+  parentHref={entry.parentHref}
+  bands={entry.bands}
+/>
