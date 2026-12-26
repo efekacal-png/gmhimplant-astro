@@ -3,12 +3,14 @@ import '../styles/global.css';
 import '../styles/masks-and-fx.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { faqItems } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
   headerVariant?: 'hero' | 'inner';
   activePath?: string;
+  ogImage?: string;
 }
 
 const {
@@ -16,7 +18,133 @@ const {
   description = 'GMH Implant – German dental implant systems engineered for stability and predictable clinical performance.',
   headerVariant = 'hero',
   activePath = '/',
+  ogImage = '/images/cnc.webp',
 } = Astro.props;
+
+const siteUrl = 'https://gmhimplant.com';
+const pathname = Astro.url.pathname;
+const is404 = activePath === '/404' || pathname === '/404' || pathname === '/404.html';
+const canonicalUrl = `${siteUrl}${pathname === '/' ? '/' : pathname.endsWith('/') ? pathname : `${pathname}/`}`;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+
+const isHome = pathname === '/' || pathname === '/index.html';
+const isProductPage = pathname.startsWith('/products/') && pathname !== '/products/';
+const isBlogArticle = [
+  '/the-evolution-of-implantology/',
+  '/precision-beyond-the-smile/',
+  '/next-gen-implant-manufacturing/',
+].includes(pathname.endsWith('/') ? pathname : `${pathname}/`);
+
+// Build BreadcrumbList items dynamically from pathname
+const segments = pathname.split('/').filter(Boolean);
+const breadcrumbItems = [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+  ...segments.map((seg, i) => ({
+    '@type': 'ListItem',
+    position: i + 2,
+    name: seg
+      .split('-')
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' '),
+    item: `${siteUrl}/${segments.slice(0, i + 1).join('/')}/`,
+  })),
+];
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
+    name: 'GMH Implant',
+    legalName: 'GMH Dental Implant System',
+    url: `${siteUrl}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}/images/gmh_logo.svg`,
+    },
+    email: 'info@gmhimplant.com',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Düsseldorf',
+      addressCountry: 'DE',
+    },
+    sameAs: [
+      'https://www.linkedin.com/',
+      'https://www.instagram.com/',
+      'https://www.youtube.com/',
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: 'GMH Implant',
+    publisher: { '@id': `${siteUrl}/#organization` },
+    inLanguage: 'en-US',
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#organization` },
+    inLanguage: 'en-US',
+  },
+];
+
+if (!is404 && breadcrumbItems.length > 1) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbItems,
+  });
+}
+
+if (isHome) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+if (isProductPage) {
+  graph.push({
+    '@type': 'Product',
+    '@id': `${canonicalUrl}#product`,
+    name: title.replace(/\s*[–-]\s*GMH Implant$/i, ''),
+    description,
+    brand: { '@type': 'Brand', name: 'GMH Implant' },
+    manufacturer: { '@id': `${siteUrl}/#organization` },
+    url: canonicalUrl,
+  });
+}
+
+if (isBlogArticle) {
+  graph.push({
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    headline: title.replace(/\s*[–-]\s*GMH Implant$/i, ''),
+    description,
+    author: { '@id': `${siteUrl}/#organization` },
+    publisher: { '@id': `${siteUrl}/#organization` },
+    mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+    inLanguage: 'en-US',
+  });
+}
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+});
 ---
 
 <!doctype html>
@@ -26,7 +154,36 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={is404
+        ? 'noindex, nofollow'
+        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
+    />
+    {!is404 && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="describedby" href="/llms.txt" type="text/plain" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#163E6F" />
     <link rel="icon" type="image/png" href="/images/fav.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={isBlogArticle ? 'article' : 'website'} />
+    <meta property="og:site_name" content="GMH Implant" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- Unified Schema.org @graph JSON-LD -->
+    <script type="application/ld+json" set:html={jsonLd} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

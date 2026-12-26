@@ -1,0 +1,49 @@
+# GMH Implant
+
+> GMH Implant is a German dental implant manufacturer headquartered in Düsseldorf, Germany, specializing in CNC-milled titanium implant fixtures with SLA surface technology, prosthetic abutments, laboratory replicas, and CAD/CAM digital components.
+
+## Core Pages
+
+- [Home](https://gmhimplant.com/): Overview of GMH Implant systems, engineered macro geometry, clinical advantages, and FAQs.
+- [About GMH Implant](https://gmhimplant.com/about/): Company mission, German precision manufacturing, SLA surface technology, and CAD/CAM workflow compatibility.
+- [All Products](https://gmhimplant.com/products/): Complete 14-product dental implant catalog with category filtering.
+- [Contact Specialists](https://gmhimplant.com/contact/): Clinical, laboratory, and regional distribution consultation inquiries.
+
+## Product Categories
+
+- [Implant Fixtures](https://gmhimplant.com/products/implant-fixtures/): Tapered titanium fixtures (Regular Ø 3.5 & Ø 4.0, lengths 7–13 mm) with open-thread bone control and SLA surface.
+- [Healing Components](https://gmhimplant.com/products/healing-components/): Mini and Regular healing abutments (Ø 4.0–Ø 9.0, heights 3/5/7 mm) for soft tissue management.
+- [Prosthetic Solutions](https://gmhimplant.com/products/prosthetic-solutions/): Restorative abutments, impression copings, lab analogs, and cylinders for single-unit, bridge, and full-arch cases.
+- [Digital Components](https://gmhimplant.com/products/digital-components/): Intraoral scanbodies and CAD/CAM digital workflow libraries.
+
+## Prosthetic & Digital Sub-Products
+
+- [Multi Angled Abutment](https://gmhimplant.com/products/multi-angled-abutment/): 17° and 30° Multi Angled Abutment Regular (Hex Bridge, Hex Single, Non-Hex Bridge; Ti-Screw MARSO200).
+- [Multi Angled Abutment D Type](https://gmhimplant.com/products/multi-angled-abutment-d-type/): 17° and 30° Multi-unit Abutment D-type (Ti-Screw MARSD200).
+- [Multi Straight Abutment](https://gmhimplant.com/products/multi-straight-abutment/): Multi Straight Type Mini and Regular (Bridge & Single, gingival heights 1.5–4.5 mm).
+- [Cement Abutment](https://gmhimplant.com/products/cement-abutment/): Cement Abutment Mini & Regular Ø 4.5 (heights 5.5 / 7 mm).
+- [Angled Abutment](https://gmhimplant.com/products/angled-abutment/): 15° and 25° Angled Abutment Mini Ø 4.5, Regular Ø 4.5, and Regular Ø 5.0.
+- [FreeMilling Abutment](https://gmhimplant.com/products/freemilling-abutment/): Custom-millable titanium abutments (Regular Ø 4.5, Ø 5.0, Ø 5.5).
+- [Lab Analog](https://gmhimplant.com/products/lab-analog/): Ø 4.8 laboratory analog (code MLA480).
+- [Transfer Impression Coping](https://gmhimplant.com/products/transfer-impression-coping/): Closed-tray impression coping (Bridge MPIC100H, Single MPIC200H, Screw MPIGP120H).
+- [Pick-up Impression Coping](https://gmhimplant.com/products/pick-up-impression-coping/): Open-tray impression coping (Bridge MPIC100H, Single MPIC200H, Screw MPIGP120H).
+- [Temporary Cylinder](https://gmhimplant.com/products/temporary-cylinder/): Provisional restoration cylinder (20 Ncm, Screw CS200).
+- [Plastic Cylinder](https://gmhimplant.com/products/plastic-cylinder/): Burnout casting cylinder (20 Ncm, Screw CS200).
+- [Scan Body](https://gmhimplant.com/products/scan-body/): Digital scan adapter in 9 mm and 15 mm lengths (tightening torque 5–8 Ncm).
+
+## Clinical & Scientific Articles
+
+- [Articles & Insights](https://gmhimplant.com/articles-insights/): Clinical and technical publications on modern implantology.
+- [The Evolution of Implantology](https://gmhimplant.com/the-evolution-of-implantology/): SLA surface technology, biocompatibility, hydrophilicity, and osseointegration timelines.
+- [Precision Beyond the Smile](https://gmhimplant.com/precision-beyond-the-smile/): Certified titanium & zirconia materials, CNC tolerances, and ISO 13485 quality standards.
+- [Next-Gen Implant Manufacturing](https://gmhimplant.com/next-gen-implant-manufacturing/): AI, digital workflows, and 3D printing in patient-specific implant manufacturing.
+
+## Legal & Policies
+
+- [Legal Notice](https://gmhimplant.com/legal-notice/)
+- [Privacy Policy](https://gmhimplant.com/privacy-policy/)
+- [Cookie Policy](https://gmhimplant.com/cookie-policy/)
+
+## Extended Technical Reference
+
+- [Full Technical Reference (llms-full.txt)](https://gmhimplant.com/llms-full.txt)

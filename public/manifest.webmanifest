@@ -1,0 +1,16 @@
+{
+  "name": "GMH Implant",
+  "short_name": "GMH Implant",
+  "description": "German dental implant systems engineered for stability and predictable clinical performance.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#163E6F",
+  "icons": [
+    {
+      "src": "/images/fav.png",
+      "sizes": "150x150",
+      "type": "image/png"
+    }
+  ]
+}

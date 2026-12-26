@@ -1,0 +1,45 @@
+# GMH Implant — Full Technical & Product Reference (llms-full.txt)
+
+## Company Profile
+- **Brand:** GMH Implant (GMH Dental Implant System)
+- **Headquarters:** Düsseldorf, Germany
+- **Email:** info@gmhimplant.com
+- **Website:** https://gmhimplant.com/
+- **Distribution Model:** Exclusively through authorized regional dealerships (no direct factory sales to patients or individual clinics).
+- **Quality & Compliance:** EC certified, ISO 13485 medical device manufacturing standards, high-purity biocompatible Grade 4 titanium and Ti-6Al-4V ELI alloys.
+
+## Engineered Macro Geometry & Surface Technology
+1. **Bone Control Design: Open Thread** — Enhances marginal bone preservation during subcrestal positioning.
+2. **Aggressive Thread Design** — Dynamic self-tapping thread geometry for smoother insertion across complex bone types.
+3. **Fully Tapered Implant** — Conical body architecture and sharp threads for superior initial primary stability.
+4. **Triple Helix Cutting Edge** — Reduces insertion torque while distributing harvested bone chips along the fixture body.
+5. **Deep Apical Threads** — Self-drilling apical design for steering control in deep anatomy.
+6. **SLA Surface Technology** — Sandblasted and acid-etched micro-rough topography (80x, 1.0k, 5.0k SEM verified) for predictable osseointegration and long-term bone anchorage.
+
+## Product Reference Codes
+
+### Implant Fixtures (https://gmhimplant.com/products/implant-fixtures/)
+- **Implant Fixture Regular Ø 3.5:** 7 mm (`IH2FR3507S`), 8.5 mm (`IH2FR3508S`), 10 mm (`IH2FR35010S`), 11.5 mm (`IH2FR35011S`), 13 mm (`IH2FR35013S`)
+- **Implant Fixture Regular Ø 4.0:** 7 mm (`IH2FR4007S`), 8.5 mm (`IH2FR4008S`), 10 mm (`IH2FR40010S`), 11.5 mm (`IH2FR40011S`), 13 mm (`IH2FR40013S`)
+
+### Healing Components (https://gmhimplant.com/products/healing-components/)
+- **Driver / Torque:** 1.25 Hex Driver, tightening torque 5–8 Ncm
+- **Mini Ø 4.0 – Ø 4.5:** Heights 3 / 5 / 7 mm (`IHHAM403`, `IHHAM453`, `IHHAM405`, `IHHAM455`, `IHHAM407`)
+- **Regular Ø 4.0 – Ø 9.0:** Heights 3 / 5 / 7 mm (`IHHAR403`, `HHAR453`, `IHHAR405`, `HHAR455`, `IHHAR407`, `HHAR457`)
+
+### Multi-Unit & Prosthetic Components (https://gmhimplant.com/products/prosthetic-solutions/)
+- **Multi Angled Abutment 17° Regular** (`Ti-Screw: MARSO200`): Cylinders 2.5 / 3.0 / 4.0 mm — Hex Bridge (`IHMARH2517O`, `IHMARH3017O`, `IHMARH4017O`), Hex Single (`IHMARH2517OS`, `IHMARH30517OS`, `IHMARH40517OS`), Non-Hex Bridge (`IHMARN2517O`, `IHMARN3017O`, `IHMARN4017O`)
+- **Multi Angled Abutment 30° Regular** (`Ti-Screw: MARSO200`): Cylinders 3.5 / 4.0 / 5.0 mm — Hex Bridge (`IHMARH3530O`, `IHMARH4030O`, `IHMARH5030O`), Hex Single (`IHMARH3530OS`, `IHMARH4030OS`, `IHMARH5030OS`), Non-Hex Bridge (`IHMARN3530O`, `IHMARN4030O`, `IHMARN5030O`)
+- **Multi Angled Abutment D Type** (`Ti-Screw: MARSD200`): 17° (`IHMARH2517D`, `IHMARH3517D`), 30° (`IHMARH3530D`, `IHMARH4530D`)
+- **Multi Straight Abutment:** Mini (`IHMAM15`..`IHMAM45S`) and Regular (`IHMAR15`..`IHMAR45S`)
+- **Lab Analog:** Ø 4.8 (`MLA480`)
+- **Transfer & Pick-up Impression Coping:** Screw (`MPIGP120H`), Bridge (`MPIC100H`), Single (`MPIC200H`)
+- **Temporary & Plastic Cylinder:** 20 Ncm, Screw (`CS200`), Bridge (`MPC100H`), Single (`MPC200H`)
+
+### Abutments
+- **Cement Abutment** (https://gmhimplant.com/products/cement-abutment/): Mini Ø 4.5 (`Ti-Screw: IHASM`) & Regular Ø 4.5 (`Ti-Screw: IHASr`), heights 5.5 / 7 mm
+- **Angled Abutment** (https://gmhimplant.com/products/angled-abutment/): 15° & 25°, Mini Ø 4.5, Regular Ø 4.5, Regular Ø 5.0
+- **FreeMilling Abutment** (https://gmhimplant.com/products/freemilling-abutment/): Regular Ø 4.5, Ø 5.0, Ø 5.5 (gingival heights 1.0 / 2.0 / 3.0 mm)
+
+### Digital Components (https://gmhimplant.com/products/digital-components/)
+- **Scan Body** (https://gmhimplant.com/products/scan-body/): Scan Adapter + Screw, lengths 9 mm and 15 mm, tightening torque 5–8 Ncm
