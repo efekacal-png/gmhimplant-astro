@@ -320,8 +320,37 @@ const isArticles =
       display: none;
     }
 
+    .site-header--hero,
+    .site-header--inner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 12px var(--gutter-x) 0;
+    }
+
+    .site-header--hero .header-row,
+    .site-header--inner .header-inner-pill {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: var(--radius-nav);
+      padding: 8px 14px 8px 20px;
+      min-height: 56px;
+      box-shadow: 0 8px 24px rgba(22, 62, 111, 0.1);
+    }
+
+    .brand-logo img {
+      height: 30px;
+    }
+
     .mobile-toggle {
       display: inline-flex;
+      background: transparent;
+      backdrop-filter: none;
+      width: 40px;
+      height: 40px;
     }
   }
 </style>
