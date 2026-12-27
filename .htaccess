@@ -1,0 +1,53 @@
+Options -Indexes
+RewriteEngine On
+
+# Force HTTPS & canonical non-www host
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.gmhimplant\.com$ [NC]
+RewriteRule ^(.*)$ https://gmhimplant.com/$1 [L,R=301]
+
+# Block hidden dotfiles (except .well-known) and sensitive/backup extensions
+RewriteRule ^\.(?!well-known/) - [F,L]
+RewriteRule \.(?:env|git|log|bak|sql|ini|swp|sh)$ - [F,L,NC]
+
+# Legacy WP Sitemap redirect to Astro sitemap.xml
+RewriteRule ^wp-sitemap\.xml$ https://gmhimplant.com/sitemap.xml [L,R=301]
+RewriteRule ^sitemap_index\.xml$ https://gmhimplant.com/sitemap.xml [L,R=301]
+RewriteRule ^page-sitemap\.xml$ https://gmhimplant.com/sitemap.xml [L,R=301]
+RewriteRule ^post-sitemap\.xml$ https://gmhimplant.com/sitemap.xml [L,R=301]
+
+# 410 Gone for legacy WP & demo leftovers
+RewriteRule ^about/partners/?$ - [G,L]
+RewriteRule ^about/process/?$ - [G,L]
+RewriteRule ^resources/?$ https://gmhimplant.com/articles-insights/ [L,R=301]
+RewriteRule ^wp-admin - [G,L]
+RewriteRule ^wp-login\.php$ - [G,L]
+RewriteRule ^xmlrpc\.php$ - [G,L]
+RewriteRule ^author/ - [G,L]
+
+# Custom 404
+ErrorDocument 404 /404.html
+
+# Security & AI Discovery Headers
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Link "<https://gmhimplant.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </FilesMatch>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# Long-lived static asset caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
