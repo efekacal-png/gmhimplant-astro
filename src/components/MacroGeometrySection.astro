@@ -11,7 +11,7 @@ import { macroFeatures } from '../data/site';
       {macroFeatures.map((item, idx) => (
         <article class="macro-card" data-anim="slideInUp" data-delay={String((idx % 3) * 50)}>
           <div class="macro-img-wrap" data-anim="zoomIn" data-delay="50">
-            <img src={item.image} alt={item.title} decoding="async" />
+            <img src={item.image} alt={item.title} width="350" height="350" loading="lazy" decoding="async" />
           </div>
           <div class="macro-body">
             <h3>{item.title}</h3>

@@ -184,12 +184,24 @@ const jsonLd = JSON.stringify({
     <!-- Unified Schema.org @graph JSON-LD -->
     <script type="application/ld+json" set:html={jsonLd} />
 
+    <!-- Preload LCP Hero Poster on Homepage -->
+    {isHome && <link rel="preload" as="image" href="/images/cnc.webp" fetchpriority="high" />}
+
+    <!-- Non-render-blocking Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <Header variant={headerVariant} activePath={activePath} />

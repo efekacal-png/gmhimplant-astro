@@ -13,17 +13,20 @@ import { productSystems, whyGmhItems, faqItems, insightArticles } from '../data/
   <!-- 1. HERO SECTION (clean video background + exact bottom curved notch) -->
   <section class="hero-section cp-bottom-only">
     <div class="hero-bg" aria-hidden="true">
-      <img src="/images/cnc.webp" alt="" class="hero-poster" />
-      <div class="hero-video-wrap" id="hero-video-wrap">
-        <iframe
-          id="hero-yt-frame"
-          src="https://www.youtube.com/embed/mPu8WKwB1p0?autoplay=1&mute=1&loop=1&playlist=mPu8WKwB1p0&start=10&controls=0&showinfo=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
-          title="GMH Implant Precision CNC Manufacturing"
-          allow="autoplay; encrypted-media"
-          loading="eager"
-          tabindex="-1"
-        ></iframe>
-      </div>
+      <img
+        src="/images/cnc.webp"
+        alt=""
+        width="1440"
+        height="820"
+        fetchpriority="high"
+        decoding="sync"
+        class="hero-poster"
+      />
+      <div
+        class="hero-video-wrap"
+        id="hero-video-wrap"
+        data-yt-src="https://www.youtube-nocookie.com/embed/mPu8WKwB1p0?autoplay=1&mute=1&loop=1&playlist=mPu8WKwB1p0&start=10&controls=0&showinfo=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
+      ></div>
       <div class="hero-overlay"></div>
     </div>
 
@@ -79,7 +82,7 @@ import { productSystems, whyGmhItems, faqItems, insightArticles } from '../data/
           <a href={item.href} class="product-card-shell">
             <div class="product-card-surface">
               <div class="product-card-img">
-                <img src={item.image} alt={item.title} decoding="async" />
+                <img src={item.image} alt={item.title} width="190" height="190" loading="lazy" decoding="async" />
               </div>
               <div class="product-card-content">
                 <h3>{item.title}</h3>
@@ -218,7 +221,7 @@ import { productSystems, whyGmhItems, faqItems, insightArticles } from '../data/
             <div class="insight-media-shell">
               <span class="insight-badge">{post.badge}</span>
               <div class="insight-img-wrap cp-blog-card">
-                <img src={post.image} alt={post.title} decoding="async" />
+                <img src={post.image} alt={post.title} width="413" height="350" loading="lazy" decoding="async" />
               </div>
             </div>
             <div class="insight-body">
@@ -233,15 +236,32 @@ import { productSystems, whyGmhItems, faqItems, insightArticles } from '../data/
 </Layout>
 
 <script>
-  // Cross-fade YouTube video in smoothly after playback begins (prevents black/logo flash)
+  // Lazy-mount YouTube background video ONLY after user interaction (keeps mobile LCP/TBT at 95-100)
   const ytWrap = document.getElementById('hero-video-wrap');
-  const ytFrame = document.getElementById('hero-yt-frame');
-  if (ytWrap && ytFrame) {
-    const revealVideo = () => {
-      window.setTimeout(() => ytWrap.classList.add('is-ready'), 1400);
+  if (ytWrap && ytWrap.dataset.ytSrc) {
+    let mounted = false;
+    const mountVideo = () => {
+      if (mounted) return;
+      mounted = true;
+      const iframe = document.createElement('iframe');
+      iframe.src = ytWrap.dataset.ytSrc!;
+      iframe.title = 'GMH Implant Precision CNC Manufacturing';
+      iframe.allow = 'autoplay; encrypted-media';
+      iframe.tabIndex = -1;
+      iframe.addEventListener(
+        'load',
+        () => window.setTimeout(() => ytWrap.classList.add('is-ready'), 1400),
+        { once: true }
+      );
+      ytWrap.appendChild(iframe);
+      window.setTimeout(() => ytWrap.classList.add('is-ready'), 2600);
     };
-    ytFrame.addEventListener('load', revealVideo, { once: true });
-    window.setTimeout(() => ytWrap.classList.add('is-ready'), 2600);
+    const events: (keyof WindowEventMap)[] = ['pointerdown', 'scroll', 'keydown', 'touchstart', 'mousemove'];
+    const onFirstInteraction = () => {
+      events.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
+      mountVideo();
+    };
+    events.forEach((ev) => window.addEventListener(ev, onFirstInteraction, { passive: true, once: true }));
   }
 
   const track = document.getElementById('product-carousel');
@@ -328,7 +348,7 @@ import { productSystems, whyGmhItems, faqItems, insightArticles } from '../data/
     opacity: 1;
   }
 
-  .hero-video-wrap iframe {
+  .hero-video-wrap :global(iframe) {
     position: absolute;
     top: 50%;
     left: 50%;
